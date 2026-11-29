@@ -3,6 +3,11 @@
 const utils = require('@iobroker/adapter-core');
 const REQUEST_TIMEOUT_MS = 600000;
 const HEARTBEAT_MS = 30000;
+// Served by the WinCtrl companion: the image saved last by its screenshot block.
+const SCREENSHOT_PATH = '/screenshot/last';
+const SCREENSHOT_TIMEOUT_MS = 30000;
+const SCREENSHOT_MAX_BYTES = 50 * 1024 * 1024;
+const SCREENSHOT_EXTENSIONS = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/bmp': 'bmp' };
 
 class Winctrl extends utils.Adapter {
     constructor(options) {
@@ -10,6 +15,7 @@ class Winctrl extends utils.Adapter {
         this.stopping = false;
         this.busy = false;
         this.pinging = false;
+        this.fetchingScreenshot = false;
         this.controllers = new Set();
         this.heartbeat = null;
         this.on('ready', this.onReady.bind(this));
@@ -79,8 +85,53 @@ class Winctrl extends utils.Adapter {
                 write: false,
                 def: false,
             },
+            'screenshot.fetch': {
+                name: 'Fetch the last screenshot from the PC',
+                type: 'boolean',
+                role: 'button',
+                read: false,
+                write: true,
+                def: false,
+                desc: 'Fetched automatically after an action that took a screenshot',
+            },
+            'screenshot.file': {
+                name: 'Screenshot in the ioBroker file storage',
+                type: 'string',
+                role: 'text',
+                read: true,
+                write: false,
+                def: '',
+                desc: 'e.g. winctrl.0/screenshot.png',
+            },
+            'screenshot.time': {
+                name: 'Capture time of the stored screenshot',
+                type: 'number',
+                role: 'value.time',
+                read: true,
+                write: false,
+                def: 0,
+            },
+            'screenshot.error': {
+                name: 'Last screenshot fetch error',
+                type: 'string',
+                role: 'text',
+                read: true,
+                write: false,
+                def: '',
+            },
         };
         await this.setObjectNotExistsAsync('info', { type: 'channel', common: { name: 'Information' }, native: {} });
+        await this.setObjectNotExistsAsync('screenshot', {
+            type: 'channel',
+            common: { name: 'Screenshot' },
+            native: {},
+        });
+        // Screenshots are stored as files below the instance namespace, which must be a meta object.
+        await this.setForeignObjectNotExistsAsync(this.namespace, {
+            type: 'meta',
+            common: { name: 'WinCtrl files', type: 'meta.user' },
+            native: {},
+        });
         // Update existing metadata as well: older status objects stored HTTP codes.
         for (const [id, common] of Object.entries(states)) {
             await this.extendObjectAsync(id, { type: 'state', common, native: {} });
@@ -106,13 +157,14 @@ class Winctrl extends utils.Adapter {
             return;
         }
         await this.subscribeStatesAsync('command');
+        await this.subscribeStatesAsync('screenshot.fetch');
         await this.checkConnection();
         this.heartbeat = this.setInterval(() => {
             void this.checkConnection().catch(error => this.log.debug(`Heartbeat: ${error.message}`));
         }, HEARTBEAT_MS);
     }
 
-    async request(path, timeoutMs) {
+    async request(path, timeoutMs, binary = false) {
         const controller = new AbortController();
         this.controllers.add(controller);
         const timer = this.setTimeout(() => controller.abort(), timeoutMs);
@@ -123,9 +175,20 @@ class Winctrl extends utils.Adapter {
                 method: 'GET',
                 redirect: 'error',
                 signal: controller.signal,
-                headers: { Authorization: `Bearer ${this.config.token}`, Accept: 'application/json' },
+                headers: {
+                    Authorization: `Bearer ${this.config.token}`,
+                    Accept: binary ? 'image/*, application/json' : 'application/json',
+                },
             });
             // Timer deliberately remains active while reading the body.
+            if (binary) {
+                return {
+                    code: res.status,
+                    body: Buffer.from(await res.arrayBuffer()),
+                    contentType: res.headers.get('content-type') || '',
+                    captureTime: res.headers.get('x-winctrl-screenshot-time') || '',
+                };
+            }
             const text = await res.text();
             let data = null;
             try {
@@ -169,6 +232,44 @@ class Winctrl extends utils.Adapter {
         }
     }
 
+    async fetchScreenshot() {
+        if (this.fetchingScreenshot || !this.baseUrl) {
+            return;
+        }
+        this.fetchingScreenshot = true;
+        try {
+            const res = await this.request(SCREENSHOT_PATH, SCREENSHOT_TIMEOUT_MS, true);
+            if (this.stopping) {
+                return;
+            }
+            if (res.code !== 200) {
+                throw new Error(describeScreenshotFailure(res.code, res.body.toString('utf8')));
+            }
+            if (res.body.length > SCREENSHOT_MAX_BYTES) {
+                throw new Error(`Screenshot is larger than ${SCREENSHOT_MAX_BYTES / 1024 / 1024} MB.`);
+            }
+            const fileName = screenshotFileName(res.contentType);
+            await this.writeFileAsync(this.namespace, fileName, res.body);
+            // State changes come after the file, so a listener on screenshot.time sees the new image.
+            await Promise.all([
+                this.setStateAsync('screenshot.file', { val: `${this.namespace}/${fileName}`, ack: true }),
+                this.setStateAsync('screenshot.error', { val: '', ack: true }),
+            ]);
+            await this.setStateAsync('screenshot.time', {
+                val: parseCaptureTime(res.captureTime) ?? Date.now(),
+                ack: true,
+            });
+            this.log.debug(`Screenshot stored as ${this.namespace}/${fileName} (${res.body.length} bytes).`);
+        } catch (error) {
+            if (!this.stopping) {
+                await this.setStateAsync('screenshot.error', { val: error.message, ack: true });
+                this.log.warn(`Screenshot: ${error.message}`);
+            }
+        } finally {
+            this.fetchingScreenshot = false;
+        }
+    }
+
     async writeResult(status, response, httpCode, error) {
         await Promise.all([
             this.setStateAsync('status', { val: status, ack: true }),
@@ -179,7 +280,17 @@ class Winctrl extends utils.Adapter {
     }
 
     async onStateChange(id, state) {
-        if (this.stopping || !state || state.ack || id !== `${this.namespace}.command`) {
+        if (this.stopping || !state || state.ack) {
+            return;
+        }
+        if (id === `${this.namespace}.screenshot.fetch`) {
+            await this.fetchScreenshot();
+            if (!this.stopping) {
+                await this.setStateAsync('screenshot.fetch', { val: state.val, ack: true });
+            }
+            return;
+        }
+        if (id !== `${this.namespace}.command`) {
             return;
         }
         if (this.busy) {
@@ -207,6 +318,13 @@ class Winctrl extends utils.Adapter {
             } else if (data && [0, 1, 2].includes(data.status)) {
                 await this.setStateAsync('info.connection', { val: true, ack: true });
                 const result = interpretResponse(res);
+                if (result.status === 2 && hasNewScreenshot(data)) {
+                    // Before the result, so the image is in place when status becomes 2.
+                    await this.fetchScreenshot();
+                    if (this.stopping) {
+                        return;
+                    }
+                }
                 await this.writeResult(result.status, result.response, res.code, result.error);
             } else {
                 await this.writeResult(
@@ -275,7 +393,51 @@ function normalizeTrigger(value) {
     if (path === '/ping') {
         throw new Error('/ping is reserved for the connection check and is not a script trigger.');
     }
+    if (path === SCREENSHOT_PATH) {
+        throw new Error(`${SCREENSHOT_PATH} is reserved for fetching the screenshot; use screenshot.fetch instead.`);
+    }
     return path;
+}
+
+function hasNewScreenshot(data) {
+    return Boolean(data && data.screenshot && typeof data.screenshot === 'object');
+}
+
+function screenshotFileName(contentType) {
+    const type = String(contentType || '')
+        .split(';')[0]
+        .trim()
+        .toLowerCase();
+    const extension = SCREENSHOT_EXTENSIONS[type];
+    if (!extension) {
+        throw new Error(`Unexpected screenshot content type (${type || 'none'}).`);
+    }
+    return `screenshot.${extension}`;
+}
+
+function parseCaptureTime(value) {
+    const time = Date.parse(String(value || ''));
+    return Number.isFinite(time) ? time : null;
+}
+
+function describeScreenshotFailure(code, text) {
+    if (code === 401 || code === 403) {
+        return 'Token was rejected.';
+    }
+    if (code === 404) {
+        let data = null;
+        try {
+            data = JSON.parse(text);
+        } catch {
+            /* plain 404 */
+        }
+        // Companion versions without screenshot support treat the path as an unknown action.
+        if (data && data.response === 'Unbekannte oder deaktivierte Aktion') {
+            return 'The WinCtrl companion on the PC does not support screenshots yet; please update it.';
+        }
+        return 'No screenshot available on the PC yet.';
+    }
+    return `Unexpected HTTP status ${code} when fetching the screenshot.`;
 }
 
 function isWinCtrlPing(res) {
@@ -313,7 +475,16 @@ function interpretResponse(res) {
 
 if (require.main !== module) {
     module.exports = options => new Winctrl(options);
-    module.exports.helpers = { makeBaseUrl, normalizeTrigger, isWinCtrlPing, interpretResponse };
+    module.exports.helpers = {
+        makeBaseUrl,
+        normalizeTrigger,
+        isWinCtrlPing,
+        interpretResponse,
+        hasNewScreenshot,
+        screenshotFileName,
+        parseCaptureTime,
+        describeScreenshotFailure,
+    };
 } else {
     new Winctrl();
 }
