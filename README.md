@@ -72,6 +72,10 @@ Replace winctrl.0 with your actual instance ID if necessary.
 | lastError | string | no | Last execution error; cleared when a new execution starts |
 | lastCommand | string | no | Last normalized trigger prepared for sending |
 | info.connection | boolean | no | Last observed reachability/authentication result |
+| screenshot.fetch | boolean (button) | yes | Fetch the last screenshot from the PC now |
+| screenshot.file | string | no | Stored screenshot in the ioBroker file storage, e.g. winctrl.0/screenshot.png |
+| screenshot.time | number | no | Capture time of the stored screenshot (ms since epoch) |
+| screenshot.error | string | no | Last screenshot fetch error; empty after a successful fetch |
 
 httpStatus = 0 can also occur before a request is sent, for example when trigger validation
 fails. It is not exclusively a network-timeout indicator.
@@ -94,6 +98,48 @@ remains empty and is not replaced with OK.
 Use the Windows companion's return-value block to provide a result from its Blockly plan.
 Writing a command is an execution request; the acknowledged command value is not proof
 that the action succeeded. Inspect status, response and lastError.
+
+## Screenshots
+
+Requires a WinCtrl companion with the "Screenshot speichern" block and the
+/screenshot/last endpoint.
+
+1. Create a Windows action, e.g. with the trigger screenshot, that uses the block
+   "Screenshot speichern".
+2. Execute it as usual:
+
+```javascript
+setState('winctrl.0.command', 'screenshot', false);
+```
+
+When the action has saved a new screenshot, the companion reports this in its response.
+The adapter then fetches the image from /screenshot/last and stores it in the ioBroker
+file storage as winctrl.0/screenshot.png (.jpg or .bmp depending on the format chosen on
+the PC). This happens before status becomes 2, so the file is already updated when a
+script reacts to status = 2. screenshot.file and screenshot.time are updated afterwards.
+
+Press screenshot.fetch to fetch the last screenshot manually, e.g. after restarting the
+adapter. Fetch errors are reported in screenshot.error and do not change the result of
+the action itself.
+
+Reading the image in a JavaScript adapter script:
+
+```javascript
+on({ id: 'winctrl.0.screenshot.time', change: 'any' }, () => {
+    const file = getState('winctrl.0.screenshot.file').val; // e.g. winctrl.0/screenshot.png
+    const [id, ...rest] = file.split('/');
+    readFile(id, rest.join('/'), (error, data) => {
+        if (error) {
+            return log(`Screenshot: ${error}`, 'warn');
+        }
+        log(`Screenshot: ${data.length} bytes`);
+    });
+});
+```
+
+The image is always overwritten; only the last screenshot is kept. Fetches time out after
+30 seconds, and images larger than 50 MB are rejected. /screenshot/last is reserved and
+cannot be submitted as a command.
 
 ## Execution behavior and limits
 
@@ -148,6 +194,8 @@ an authenticated WinCtrl response was received.
 | Request timeout | Check connectivity and action duration. The Windows action may still be running; do not blindly retry. |
 | Invalid JSON response | Check the host, port and compatible companion protocol; ensure the request is reaching WinCtrl. |
 | Window not found | Check the title and Windows session, or wait for the window before operating on it. |
+| screenshot.error: companion does not support screenshots | Update the WinCtrl companion on the PC. |
+| screenshot.error: no screenshot available | No action with the screenshot block has run on the PC yet. |
 
 ## Development
 
@@ -156,6 +204,10 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for contributor information.
 See the repository's issue tracker for bug reports. Never include tokens in reports.
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- (GermanBluefox) Screenshots: fetched automatically after an action that took one, or manually with screenshot.fetch, and stored in the ioBroker file storage.
 
 ### 0.0.5
 

@@ -116,3 +116,40 @@ test('Windows-Fehlertext wird übernommen', () => {
 test('HTTP-Fehler wird nicht durch JSON-status=2 zum Erfolg', () => {
     assert.equal(result(500, { status: 2, response: 'Fehler' }).status, 0);
 });
+test('/screenshot/last ist für den Screenshot-Abruf reserviert', () => {
+    assert.throws(() => h.normalizeTrigger('screenshot/last'), /reserved/);
+    assert.equal(h.normalizeTrigger('screenshot'), '/screenshot');
+});
+test('Aktionsantwort mit screenshot-Objekt löst Abruf aus', () => {
+    assert.equal(h.hasNewScreenshot({ status: 2, screenshot: { url: '/screenshot/last' } }), true);
+    for (const data of [null, { status: 2 }, { status: 2, screenshot: null }, { status: 2, screenshot: 'ja' }]) {
+        assert.equal(h.hasNewScreenshot(data), false);
+    }
+});
+test('Dateiname folgt dem Content-Type', () => {
+    assert.equal(h.screenshotFileName('image/png'), 'screenshot.png');
+    assert.equal(h.screenshotFileName('image/jpeg; charset=binary'), 'screenshot.jpg');
+    assert.equal(h.screenshotFileName('IMAGE/BMP'), 'screenshot.bmp');
+});
+test('Fremde Content-Types werden nicht gespeichert', () => {
+    for (const type of ['', 'application/json', 'text/html', 'image/svg+xml']) {
+        assert.throws(() => h.screenshotFileName(type), /content type/);
+    }
+});
+test('Aufnahmezeit mit Zeitzone wird zu Millisekunden', () => {
+    assert.equal(h.parseCaptureTime('2026-11-29T12:00:00+01:00'), Date.UTC(2026, 10, 29, 11, 0, 0));
+    assert.equal(h.parseCaptureTime(''), null);
+    assert.equal(h.parseCaptureTime('kaputt'), null);
+});
+test('Fehlermeldungen beim Screenshot-Abruf', () => {
+    assert.equal(h.describeScreenshotFailure(403, ''), 'Token was rejected.');
+    assert.equal(
+        h.describeScreenshotFailure(404, JSON.stringify({ status: 0, response: 'Noch kein Screenshot vorhanden' })),
+        'No screenshot available on the PC yet.',
+    );
+    assert.match(
+        h.describeScreenshotFailure(404, JSON.stringify({ status: 0, response: 'Unbekannte oder deaktivierte Aktion' })),
+        /does not support screenshots/,
+    );
+    assert.match(h.describeScreenshotFailure(500, 'x'), /HTTP status 500/);
+});
