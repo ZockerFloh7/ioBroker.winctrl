@@ -58,6 +58,7 @@
     },
     "platform": "Javascript/Node.js",
     "mode": "daemon",
+    "declareUsedResources": false,
     "icon": "winctrl.png",
     "enabled": true,
     "keywords": [
