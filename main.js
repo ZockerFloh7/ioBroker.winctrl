@@ -24,118 +24,13 @@ class Winctrl extends utils.Adapter {
     }
 
     async onReady() {
-        const states = {
-            command: {
-                name: 'Command / trigger',
-                type: 'string',
-                role: 'text',
-                read: true,
-                write: true,
-                def: '',
-                desc: 'netflix or /netflix, also paths such as media/pause',
-            },
-            status: {
-                name: 'Execution status',
-                type: 'number',
-                role: 'value',
-                read: true,
-                write: false,
-                min: 0,
-                max: 2,
-                def: 0,
-                states: { 0: 'failed', 1: 'running', 2: 'success' },
-            },
-            response: {
-                name: 'Response / return value',
-                type: 'string',
-                role: 'text',
-                read: true,
-                write: false,
-                def: '',
-            },
-            httpStatus: {
-                name: 'HTTP status code (0 = no response)',
-                type: 'number',
-                role: 'value',
-                read: true,
-                write: false,
-                def: 0,
-            },
-            lastError: {
-                name: 'Last execution error',
-                type: 'string',
-                role: 'text',
-                read: true,
-                write: false,
-                def: '',
-            },
-            lastCommand: {
-                name: 'Last trigger sent',
-                type: 'string',
-                role: 'text',
-                read: true,
-                write: false,
-                def: '',
-            },
-            'info.connection': {
-                name: 'Device connection to Windows PC',
-                type: 'boolean',
-                role: 'indicator.connected',
-                read: true,
-                write: false,
-                def: false,
-            },
-            'screenshot.fetch': {
-                name: 'Fetch the last screenshot from the PC',
-                type: 'boolean',
-                role: 'button',
-                read: false,
-                write: true,
-                def: false,
-                desc: 'Fetched automatically after an action that took a screenshot',
-            },
-            'screenshot.file': {
-                name: 'Screenshot in the ioBroker file storage',
-                type: 'string',
-                role: 'text',
-                read: true,
-                write: false,
-                def: '',
-                desc: 'e.g. winctrl.0/screenshot.png',
-            },
-            'screenshot.time': {
-                name: 'Capture time of the stored screenshot',
-                type: 'number',
-                role: 'value.time',
-                read: true,
-                write: false,
-                def: 0,
-            },
-            'screenshot.error': {
-                name: 'Last screenshot fetch error',
-                type: 'string',
-                role: 'text',
-                read: true,
-                write: false,
-                def: '',
-            },
-        };
-        await this.setObjectNotExistsAsync('info', { type: 'channel', common: { name: 'Information' }, native: {} });
-        await this.setObjectNotExistsAsync('screenshot', {
-            type: 'channel',
-            common: { name: 'Screenshot' },
-            native: {},
-        });
-        // Screenshots are stored as files below the instance namespace, which must be a meta object.
+        // States are declared in io-package.json (instanceObjects); only the instance-wide
+        // meta object for the screenshot files has to be created here.
         await this.setForeignObjectNotExistsAsync(this.namespace, {
             type: 'meta',
             common: { name: 'WinCtrl files', type: 'meta.user' },
             native: {},
         });
-        // Update existing metadata as well: older status objects stored HTTP codes.
-        for (const [id, common] of Object.entries(states)) {
-            await this.extendObjectAsync(id, { type: 'state', common, native: {} });
-        }
         await this.setStateAsync('info.connection', { val: false, ack: true });
         const previous = await this.getStateAsync('status');
         if (previous && previous.val === 1) {
