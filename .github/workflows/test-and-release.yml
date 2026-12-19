@@ -18,13 +18,11 @@ jobs:
     if: contains(github.event.head_commit.message, '[skip ci]') == false
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Sync package-lock.json with package.json
-        run: npm install --package-lock-only --no-audit --no-fund
       - uses: ioBroker/testing-action-check@v2
         with:
           node-version: '22.x'
           lint: true
+          install-command: 'npm install --no-audit --no-fund'
 
   adapter-tests:
     needs: check-and-lint
@@ -35,14 +33,12 @@ jobs:
         node-version: [22.x, 24.x, 26.x]
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v4
-      - name: Sync package-lock.json with package.json
-        run: npm install --package-lock-only --no-audit --no-fund
       - uses: ioBroker/testing-action-adapter@v1
         with:
           node-version: ${{ matrix.node-version }}
           os: ${{ matrix.os }}
           extra-tests: 'npm run test:unit'
+          install-command: 'npm install --no-audit --no-fund'
 
   deploy:
     needs: [check-and-lint, adapter-tests]
@@ -55,10 +51,8 @@ jobs:
       id-token: write
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - name: Sync package-lock.json with package.json
-        run: npm install --package-lock-only --no-audit --no-fund
       - uses: ioBroker/testing-action-deploy@v1
         with:
           node-version: '24'
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          install-command: 'npm install --no-audit --no-fund'
