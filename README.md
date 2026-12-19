@@ -9,7 +9,7 @@ control a window, send keyboard input or operate a media player.
 
 ## Project status
 
-The current release is 0.0.5. The latest adapter version and the matching Windows
+The current release is 0.0.6. The latest adapter version and the matching Windows
 companion are listed on the [releases page](https://github.com/ZockerFloh7/ioBroker.winctrl/releases).
 
 ## Requirements
@@ -206,7 +206,7 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for contributor information.
 See the repository's issue tracker for bug reports. Never include tokens in reports.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.0.6
 
 - (GermanBluefox) Screenshots: fetched automatically after an action that took one, or manually with screenshot.fetch, and stored in the ioBroker file storage. This requires WinCtrl Companion 0.0.4 or newer; older companions answer with "does not support screenshots".
 - (@GermanBluefox) The port of the Windows client (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
