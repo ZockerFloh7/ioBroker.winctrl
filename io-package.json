@@ -3,6 +3,19 @@
     "name": "winctrl",
     "version": "0.0.5",
     "news": {
+      "0.0.6": {
+        "en": "Screenshots: the adapter fetches a screenshot automatically after an action and stores it in the ioBroker file storage. This requires WinCtrl Companion 0.0.4 or newer on the PC.",
+        "de": "Screenshots: Der Adapter holt nach einer Aktion automatisch einen Screenshot ab und speichert ihn im ioBroker-Dateispeicher. Dafür wird der WinCtrl Companion ab Version 0.0.4 auf dem PC benötigt.",
+        "ru": "Скриншоты: адаптер автоматически загружает снимок экрана после действия и сохраняет его в файловом хранилище ioBroker. Для этого нужен WinCtrl Companion версии 0.0.4 или новее.",
+        "pt": "Capturas de ecrã: o adaptador obtém automaticamente uma captura após uma ação e guarda-a no armazenamento de ficheiros do ioBroker. Isto requer o WinCtrl Companion 0.0.4 ou mais recente.",
+        "nl": "Schermafbeeldingen: de adapter haalt na een actie automatisch een schermafbeelding op en bewaart die in de ioBroker-bestandsopslag. Hiervoor is WinCtrl Companion 0.0.4 of nieuwer nodig.",
+        "fr": "Captures d'écran : l'adaptateur récupère automatiquement une capture après une action et l'enregistre dans le stockage de fichiers ioBroker. Cela nécessite WinCtrl Companion 0.0.4 ou plus récent.",
+        "it": "Screenshot: l'adattatore recupera automaticamente uno screenshot dopo un'azione e lo salva nell'archivio file di ioBroker. È richiesto WinCtrl Companion 0.0.4 o successivo.",
+        "es": "Capturas de pantalla: el adaptador obtiene automáticamente una captura tras una acción y la guarda en el almacenamiento de archivos de ioBroker. Se requiere WinCtrl Companion 0.0.4 o posterior.",
+        "pl": "Zrzuty ekranu: adapter automatycznie pobiera zrzut ekranu po akcji i zapisuje go w magazynie plików ioBroker. Wymagany jest WinCtrl Companion 0.0.4 lub nowszy.",
+        "uk": "Скріншоти: адаптер автоматично завантажує знімок екрана після дії та зберігає його у файловому сховищі ioBroker. Для цього потрібен WinCtrl Companion 0.0.4 або новіший.",
+        "zh-cn": "截图：动作完成后，适配器会自动获取截图并保存到 ioBroker 文件存储中。这需要 PC 上安装 WinCtrl Companion 0.0.4 或更高版本。"
+      },
       "0.0.5": {
         "en": "Translate state names, descriptions and log messages to English; move development notes to DEVELOPMENT.md",
         "de": "Datenpunktnamen, Beschreibungen und Logmeldungen ins Englische übersetzt; Entwicklungshinweise nach DEVELOPMENT.md verschoben",
