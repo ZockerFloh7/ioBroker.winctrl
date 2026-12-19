@@ -1,15 +1,18 @@
 # ioBroker.winctrl
 
-Control a Windows PC from ioBroker through the separate WinCtrl Windows companion application.
+Control Windows PCs from ioBroker through the separate WinCtrl Windows companion application.
 
 This adapter sends configured action triggers to the companion's HTTP command server.
 The Windows companion executes the action and returns its result to ioBroker.
 Actions may contain Windows-side Blockly plans, for example to start an application,
 control a window, send keyboard input or operate a media player.
 
+One adapter instance can control several Windows PCs. Each PC has its own address,
+port, token and data points.
+
 ## Project status
 
-The current release is 0.0.7. The latest adapter version and the matching Windows
+The current release is 0.1.0. The latest adapter version and the matching Windows
 companion are listed on the [releases page](https://github.com/ZockerFloh7/ioBroker.winctrl/releases).
 
 ## Requirements
@@ -17,15 +20,17 @@ companion are listed on the [releases page](https://github.com/ZockerFloh7/ioBro
 - Node.js 22.19.0 or newer, as declared by this adapter's package.json.
 - An ioBroker installation compatible with the adapter's dependencies.
 - Download the Windows companion application: [WinCtrl Companion v0.0.4](https://github.com/ZockerFloh7/winctrl-companion/releases/download/v0.0.4/WinCtrl-0.0.4-windows-x64.exe).
-- Network access from the ioBroker host to the Windows command-server port.
-- A configured command-server token.
+- Network access from the ioBroker host to the command-server port of each PC.
+- A configured command-server token on each PC.
 
-The adapter may run on a different machine from the Windows PC, including an ioBroker
-container. Configure the Windows PC's reachable IP address or hostname; do not use
+The adapter may run on a different machine from the Windows PCs, including an ioBroker
+container. Configure each PC's reachable IP address or hostname; do not use
 127.0.0.1 unless the command server is actually reachable through the adapter host's
 loopback interface.
 
-## Prepare the Windows companion
+## Prepare a Windows companion
+
+Do this on every PC:
 
 1. Install and start the compatible WinCtrl Windows application.
 2. Configure its command-server address, port and a new authentication token.
@@ -45,50 +50,67 @@ For a locally built development package:
 
 1. Run npm pack in the adapter source directory.
 2. Install the resulting .tgz file through the ioBroker Admin custom-source file installer.
-3. Open the adapter instance settings and configure the connection.
+3. Create an instance.
 
 Do not install the Windows application's update ZIP as an ioBroker adapter package.
 
-## Instance settings
+## Add a PC
 
-| Setting | Meaning |
+The PCs are added in the ioBroker **Device Manager** tab ("Devices"), not in the instance
+settings. Open the devices tab, expand the winctrl instance and press **Add PC**.
+
+| Field | Meaning |
 | --- | --- |
-| clientIp | Windows IP address or hostname, without http://, port or path |
-| port | Command-server TCP port; default 8085 |
-| token | The exact token configured in the Windows companion |
+| Name | Name shown in ioBroker and used for the data point prefix |
+| IP address or hostname | Windows PC address, without http://, port or path |
+| Port | Command-server TCP port; default 8085 |
+| Token | The exact token configured in the Windows companion |
 
-The adapter uses HTTP GET and sends the token as an Authorization: Bearer header.
-Do not put the token into command values or trigger names.
+Each row in the device list shows the connection state. The actions on a row are
+**Fetch the last screenshot**, **Edit settings** and **Remove**. Removing a PC deletes its
+data points and its stored screenshot.
+
+The device list is stored in the state `winctrl.0.devices`. The name becomes the data
+point prefix: a PC named `Office` gets the data points `winctrl.0.office.*`. Renaming is
+not possible after adding; add a new PC and remove the old one instead.
+
+### Update from 0.0.x
+
+Older versions stored one PC in the instance settings. On the first start, the adapter
+moves this PC into the device list. The old data points `winctrl.0.command` and so on
+are no longer used; scripts must use the new paths, for example
+`winctrl.0.<pc>.command`.
 
 ## Data points
 
-Replace winctrl.0 with your actual instance ID if necessary.
+Every PC has its own set. Replace winctrl.0 with your instance ID and `office` with the
+device name, in lower case letters with underscores instead of spaces.
 
 | Data point | Type | Writable | Meaning |
 | --- | --- | --- | --- |
-| command | string | yes | Action trigger to execute, e.g. netflix or /media/pause |
-| status | number | no | 0 = failed, 1 = request running, 2 = success |
-| response | string | no | Action return value on success, otherwise a diagnostic message |
-| httpStatus | number | no | HTTP response code; 0 if no response code was recorded |
-| lastError | string | no | Last execution error; cleared when a new execution starts |
-| lastCommand | string | no | Last normalized trigger prepared for sending |
-| info.connection | boolean | no | Last observed reachability/authentication result |
-| screenshot.fetch | boolean (button) | yes | Fetch the last screenshot from the PC now |
-| screenshot.file | string | no | Stored screenshot in the ioBroker file storage, e.g. winctrl.0/screenshot.png |
-| screenshot.time | number | no | Capture time of the stored screenshot (ms since epoch) |
-| screenshot.error | string | no | Last screenshot fetch error; empty after a successful fetch |
+| office.command | string | yes | Action trigger to execute, e.g. netflix or /media/pause |
+| office.status | number | no | 0 = failed, 1 = request running, 2 = success |
+| office.response | string | no | Action return value on success, otherwise a diagnostic message |
+| office.httpStatus | number | no | HTTP response code; 0 if no response code was recorded |
+| office.lastError | string | no | Last execution error; cleared when a new execution starts |
+| office.lastCommand | string | no | Last normalized trigger prepared for sending |
+| office.info.connection | boolean | no | Last observed reachability/authentication result |
+| office.screenshot.fetch | boolean (button) | yes | Fetch the last screenshot from this PC now |
+| office.screenshot.file | string | no | Stored screenshot in the ioBroker file storage, e.g. winctrl.0/office.png |
+| office.screenshot.time | number | no | Capture time of the stored screenshot (ms since epoch) |
+| office.screenshot.error | string | no | Last screenshot fetch error; empty after a successful fetch |
 
 httpStatus = 0 can also occur before a request is sent, for example when trigger validation
 fails. It is not exclusively a network-timeout indicator.
 
 ## Execute an action
 
-Write a trigger to winctrl.0.command with ack=false.
+Write a trigger to the command data point of the PC with ack=false.
 
 Example using the ioBroker JavaScript adapter:
 
 ```javascript
-setState('winctrl.0.command', 'netflix', false);
+setState('winctrl.0.office.command', 'netflix', false);
 ```
 
 The adapter normalizes the trigger to /netflix. It sets status to 1 while waiting
@@ -111,24 +133,24 @@ update the companion on the PC in that case.
 2. Execute it as usual:
 
 ```javascript
-setState('winctrl.0.command', 'screenshot', false);
+setState('winctrl.0.office.command', 'screenshot', false);
 ```
 
 When the action has saved a new screenshot, the companion reports this in its response.
 The adapter then fetches the image from /screenshot/last and stores it in the ioBroker
-file storage as winctrl.0/screenshot.png (.jpg or .bmp depending on the format chosen on
-the PC). This happens before status becomes 2, so the file is already updated when a
-script reacts to status = 2. screenshot.file and screenshot.time are updated afterwards.
+file storage as winctrl.0/office.png (.jpg or .bmp depending on the format chosen on the
+PC). This happens before status becomes 2, so the file is already updated when a script
+reacts to status = 2. screenshot.file and screenshot.time are updated afterwards.
 
-Press screenshot.fetch to fetch the last screenshot manually, e.g. after restarting the
-adapter. Fetch errors are reported in screenshot.error and do not change the result of
-the action itself.
+Press screenshot.fetch or use the device manager action to fetch the last screenshot
+manually, e.g. after restarting the adapter. Fetch errors are reported in
+screenshot.error and do not change the result of the action itself.
 
 Reading the image in a JavaScript adapter script:
 
 ```javascript
-on({ id: 'winctrl.0.screenshot.time', change: 'any' }, () => {
-    const file = getState('winctrl.0.screenshot.file').val; // e.g. winctrl.0/screenshot.png
+on({ id: 'winctrl.0.office.screenshot.time', change: 'any' }, () => {
+    const file = getState('winctrl.0.office.screenshot.file').val; // e.g. winctrl.0/office.png
     const [id, ...rest] = file.split('/');
     readFile(id, rest.join('/'), (error, data) => {
         if (error) {
@@ -139,9 +161,9 @@ on({ id: 'winctrl.0.screenshot.time', change: 'any' }, () => {
 });
 ```
 
-The image is always overwritten; only the last screenshot is kept. Fetches time out after
-30 seconds, and images larger than 50 MB are rejected. /screenshot/last is reserved and
-cannot be submitted as a command.
+The image is always overwritten; only the last screenshot of each PC is kept. Fetches time
+out after 30 seconds, and images larger than 50 MB are rejected. /screenshot/last is
+reserved and cannot be submitted as a command.
 
 ## Execution behavior and limits
 
@@ -149,8 +171,8 @@ cannot be submitted as a command.
 - This limit also applies to otherwise healthy long-running Windows actions.
 - A timeout or adapter shutdown does not guarantee that a Windows action has stopped.
 - Failed requests are not retried automatically, to avoid duplicate execution.
-- Only one execution request is handled at a time per adapter instance. Additional
-  commands received while busy are rejected with a log warning, not queued.
+- One execution request is handled at a time per PC. Commands for the same PC received
+  while busy are rejected with a log warning, not queued. Other PCs are not affected.
 - Do not use a rejected additional command to infer a result from the active request's
   data points: those data points still describe the active request.
 - A Windows busy response (HTTP 409) fails the new request because it was not started.
@@ -162,8 +184,9 @@ cannot be submitted as a command.
 
 ## Connection monitoring
 
-A connection check runs during startup and is scheduled every 30 seconds. Its own timeout
-is 4 seconds. New checks are skipped while an execution request or another ping is active.
+A connection check runs during startup and is scheduled every 30 seconds for each PC.
+Its own timeout is 4 seconds. New checks are skipped while an execution request or
+another ping of the same PC is active.
 
 The companion should provide an authenticated /ping endpoint. The adapter recognizes its
 Pong response. It also supports one specific legacy WinCtrl JSON 404 response for older
@@ -175,12 +198,13 @@ an authenticated WinCtrl response was received.
 
 ## Security
 
-- HTTP is unencrypted: the token and command traffic are not protected in transit.
-- Use a trusted LAN or VPN; do not expose the command server through an Internet port forward.
+- HTTP is unencrypted: token and command traffic are not protected in transit.
+- Use a trusted LAN or VPN; do not expose a command server through an Internet port forward.
 - Use the companion's IP whitelist and appropriate Windows firewall rules.
-- The token is encrypted in the object database (encryptedNative) and hidden from other
-  adapters (protectedNative). It is decrypted only for this adapter instance at start.
-- Protect ioBroker backups and configuration files containing credentials.
+- The device list, including each token, is stored in the state `winctrl.0.devices` in the
+  ioBroker object database. ioBroker administrators and adapters with object access can
+  read it. It is not encrypted. Protect ioBroker backups accordingly, or use a dedicated
+  ioBroker user for the device manager.
 - Rotate any token accidentally shared in a log, screenshot, repository or support request.
 - Actions can start applications, send input and close windows. Review plans before enabling
   them. Closing windows may affect unsaved work.
@@ -189,7 +213,7 @@ an authenticated WinCtrl response was received.
 
 | Symptom | Check |
 | --- | --- |
-| Token missing in instance settings | Enter and save the companion token in the adapter settings. |
+| No PC in the device list | Add one in the device manager tab ("Devices"). |
 | HTTP 401 or 403 | Check both the token and the Windows companion's IP whitelist. The current adapter uses a generic authentication message for these response codes. |
 | Unknown or disabled action | Check the trigger spelling and whether the Windows action is enabled. |
 | HTTP 409 | Another Windows action is running; the new action was not started. |
@@ -206,6 +230,10 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for contributor information.
 See the repository's issue tracker for bug reports. Never include tokens in reports.
 
 ## Changelog
+### 0.1.0
+
+- (ZockerFloh7) Multiple Windows PCs per instance: add, edit and remove PCs in the device manager. Each PC gets its own data points and its own screenshot file. The PC from the old instance settings is taken over automatically.
+
 ### 0.0.7
 
 - (ZockerFloh7) Compact mode is supported (`common.compact: true`). The adapter can run inside the js-controller process and needs less memory.
