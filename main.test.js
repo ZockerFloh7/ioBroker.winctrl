@@ -2,30 +2,21 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
 
-const mainPath = path.join(__dirname, 'main.js');
-const adapterModule = { exports: {} };
-function mockRequire(name) {
-    if (name === '@iobroker/adapter-core') {
-        return { Adapter: class {
-            constructor() {
-                throw new Error('Unit-Tests dürfen keine Adapterinstanz starten.');
-            }
-        } };
-    }
-    throw new Error(`Nicht erwarteter Import im Helper-Test: ${name}`);
+function stubModule(name, exports) {
+    const resolved = require.resolve(name);
+    require.cache[resolved] = { id: resolved, filename: resolved, loaded: true, exports };
 }
-vm.runInNewContext(fs.readFileSync(mainPath, 'utf8'), {
-    require: mockRequire,
-    module: adapterModule,
-    exports: adapterModule.exports,
-    URL,
-}, { filename: mainPath, timeout: 5000 });
 
-const h = adapterModule.exports.helpers;
+stubModule('@iobroker/adapter-core', {
+    Adapter: class {
+        constructor() {
+            throw new Error('Unit-Tests dürfen keine Adapterinstanz starten.');
+        }
+    },
+});
+
+const h = require('./main.js').helpers;
 assert.ok(h, 'main.js muss seine helpers exportieren.');
 
 function result(code, data) {
