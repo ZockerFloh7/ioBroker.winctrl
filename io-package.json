@@ -139,12 +139,160 @@
       "_id": "info.connection",
       "type": "state",
       "common": {
-        "role": "indicator.connected",
         "name": "Device connection to Windows PC",
         "type": "boolean",
+        "role": "indicator.connected",
         "read": true,
         "write": false,
         "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "command",
+      "type": "state",
+      "common": {
+        "name": "Command / trigger",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": "",
+        "desc": "netflix or /netflix, also paths such as media/pause"
+      },
+      "native": {}
+    },
+    {
+      "_id": "status",
+      "type": "state",
+      "common": {
+        "name": "Execution status",
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 2,
+        "def": 0,
+        "states": {
+          "0": "failed",
+          "1": "running",
+          "2": "success"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "response",
+      "type": "state",
+      "common": {
+        "name": "Response / return value",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "httpStatus",
+      "type": "state",
+      "common": {
+        "name": "HTTP status code (0 = no response)",
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "lastError",
+      "type": "state",
+      "common": {
+        "name": "Last execution error",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "lastCommand",
+      "type": "state",
+      "common": {
+        "name": "Last trigger sent",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "screenshot",
+      "type": "channel",
+      "common": {
+        "name": "Screenshot"
+      },
+      "native": {}
+    },
+    {
+      "_id": "screenshot.fetch",
+      "type": "state",
+      "common": {
+        "name": "Fetch the last screenshot from the PC",
+        "type": "boolean",
+        "role": "button",
+        "read": false,
+        "write": true,
+        "def": false,
+        "desc": "Fetched automatically after an action that took a screenshot"
+      },
+      "native": {}
+    },
+    {
+      "_id": "screenshot.file",
+      "type": "state",
+      "common": {
+        "name": "Screenshot in the ioBroker file storage",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": "",
+        "desc": "e.g. winctrl.0/screenshot.png"
+      },
+      "native": {}
+    },
+    {
+      "_id": "screenshot.time",
+      "type": "state",
+      "common": {
+        "name": "Capture time of the stored screenshot",
+        "type": "number",
+        "role": "value.time",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "screenshot.error",
+      "type": "state",
+      "common": {
+        "name": "Last screenshot fetch error",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
       },
       "native": {}
     }
