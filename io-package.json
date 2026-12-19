@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "winctrl",
-    "version": "0.0.7",
+    "version": "0.1.0",
     "news": {
+      "0.1.0": {
+        "en": "Multiple Windows PCs per instance: add, edit and remove PCs in the device manager. Each PC gets its own data points. The PC from the old instance settings is taken over automatically.",
+        "de": "Mehrere Windows-PCs pro Instanz: PCs im Konfigurationsmanager hinzufügen, bearbeiten und entfernen. Jeder PC bekommt eigene Datenpunkte. Der PC aus den alten Instanz-Einstellungen wird automatisch übernommen.",
+        "ru": "Несколько ПК Windows на одну инстанцию: добавление, изменение и удаление ПК в менеджере устройств. У каждого ПК свои точки данных. ПК из старых настроек инстанции переносится автоматически.",
+        "pt": "Vários PCs Windows por instância: adicionar, editar e remover PCs no gestor de dispositivos. Cada PC tem os seus próprios pontos de dados. O PC das antigas definições é assumido automaticamente.",
+        "nl": "Meerdere Windows-pc's per instantie: pc's toevoegen, bewerken en verwijderen in het apparaatbeheer. Elke pc krijgt eigen datapunten. De pc uit de oude instantie-instellingen wordt automatisch overgenomen.",
+        "fr": "Plusieurs PC Windows par instance : ajouter, modifier et supprimer des PC dans le gestionnaire d'appareils. Chaque PC a ses propres points de données. Le PC des anciens réglages est repris automatiquement.",
+        "it": "Più PC Windows per istanza: aggiungere, modificare e rimuovere PC nella gestione dispositivi. Ogni PC ha i propri punti dati. Il PC delle vecchie impostazioni viene ripreso automaticamente.",
+        "es": "Varios PC Windows por instancia: añadir, editar y eliminar PC en el gestor de dispositivos. Cada PC tiene sus propios puntos de datos. El PC de los ajustes anteriores se asume automáticamente.",
+        "pl": "Wiele komputerów z Windows na instancję: dodawanie, edytowanie i usuwanie komputerów w menedżerze urządzeń. Każdy komputer ma własne punkty danych. Komputer ze starych ustawień jest przejmowany automatycznie.",
+        "uk": "Кілька ПК Windows на інстанцію: додавання, зміна та видалення ПК у менеджері пристроїв. Кожен ПК має власні точки даних. ПК зі старих налаштувань переноситься автоматично.",
+        "zh-cn": "每个实例可管理多台 Windows 电脑：在设备管理器中添加、编辑和删除电脑。每台电脑有各自的数据点。旧实例设置中的电脑会自动接管。"
+      },
       "0.0.7": {
         "en": "Compact mode is supported: the adapter can run inside the js-controller process and needs less memory.",
         "de": "Compact Mode wird unterstützt: der Adapter kann im js-controller-Prozess laufen und braucht weniger Speicher.",
@@ -132,188 +145,13 @@
       {
         "admin": ">=7.6.20"
       }
-    ]
-  },
-  "native": {
-    "clientIp": "",
-    "port": 8085,
-    "token": ""
-  },
-  "instanceObjects": [
-    {
-      "_id": "info",
-      "type": "channel",
-      "common": {
-        "name": "Information"
-      },
-      "native": {}
-    },
-    {
-      "_id": "info.connection",
-      "type": "state",
-      "common": {
-        "name": "Device connection to Windows PC",
-        "type": "boolean",
-        "role": "indicator.connected",
-        "read": true,
-        "write": false,
-        "def": false
-      },
-      "native": {}
-    },
-    {
-      "_id": "command",
-      "type": "state",
-      "common": {
-        "name": "Command / trigger",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": true,
-        "def": "",
-        "desc": "netflix or /netflix, also paths such as media/pause"
-      },
-      "native": {}
-    },
-    {
-      "_id": "status",
-      "type": "state",
-      "common": {
-        "name": "Execution status",
-        "type": "number",
-        "role": "value",
-        "read": true,
-        "write": false,
-        "min": 0,
-        "max": 2,
-        "def": 0,
-        "states": {
-          "0": "failed",
-          "1": "running",
-          "2": "success"
-        }
-      },
-      "native": {}
-    },
-    {
-      "_id": "response",
-      "type": "state",
-      "common": {
-        "name": "Response / return value",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": false,
-        "def": ""
-      },
-      "native": {}
-    },
-    {
-      "_id": "httpStatus",
-      "type": "state",
-      "common": {
-        "name": "HTTP status code (0 = no response)",
-        "type": "number",
-        "role": "value",
-        "read": true,
-        "write": false,
-        "def": 0
-      },
-      "native": {}
-    },
-    {
-      "_id": "lastError",
-      "type": "state",
-      "common": {
-        "name": "Last execution error",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": false,
-        "def": ""
-      },
-      "native": {}
-    },
-    {
-      "_id": "lastCommand",
-      "type": "state",
-      "common": {
-        "name": "Last trigger sent",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": false,
-        "def": ""
-      },
-      "native": {}
-    },
-    {
-      "_id": "screenshot",
-      "type": "channel",
-      "common": {
-        "name": "Screenshot"
-      },
-      "native": {}
-    },
-    {
-      "_id": "screenshot.fetch",
-      "type": "state",
-      "common": {
-        "name": "Fetch the last screenshot from the PC",
-        "type": "boolean",
-        "role": "button",
-        "read": false,
-        "write": true,
-        "def": false,
-        "desc": "Fetched automatically after an action that took a screenshot"
-      },
-      "native": {}
-    },
-    {
-      "_id": "screenshot.file",
-      "type": "state",
-      "common": {
-        "name": "Screenshot in the ioBroker file storage",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": false,
-        "def": "",
-        "desc": "e.g. winctrl.0/screenshot.png"
-      },
-      "native": {}
-    },
-    {
-      "_id": "screenshot.time",
-      "type": "state",
-      "common": {
-        "name": "Capture time of the stored screenshot",
-        "type": "number",
-        "role": "value.time",
-        "read": true,
-        "write": false,
-        "def": 0
-      },
-      "native": {}
-    },
-    {
-      "_id": "screenshot.error",
-      "type": "state",
-      "common": {
-        "name": "Last screenshot fetch error",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": false,
-        "def": ""
-      },
-      "native": {}
+    ],
+    "supportedMessages": {
+      "deviceManager": true
     }
-  ],
-  "protectedNative": [
-    "token"
-  ],
-  "encryptedNative": [
-    "token"
-  ]
+  },
+  "native": {},
+  "instanceObjects": [],
+  "protectedNative": [],
+  "encryptedNative": []
 }
