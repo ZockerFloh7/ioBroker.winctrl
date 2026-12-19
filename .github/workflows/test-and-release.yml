@@ -53,3 +53,24 @@ jobs:
         with:
           node-version: '24'
           github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # The deploy action uses the tag message as release text. A tag without a message
+      # creates an empty release page, so take the notes from io-package.json instead.
+      - name: Fill the release description
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          BODY=$(gh release view "v$VERSION" --json body --jq .body 2>/dev/null || true)
+          if [ -n "$BODY" ]; then
+            echo "Release description is already set, nothing to do."
+            exit 0
+          fi
+          NOTES=$(VERSION="$VERSION" node -e 'const p = require("./io-package.json"); const n = p.common.news[process.env.VERSION] || {}; process.stdout.write(n.en || Object.values(n)[0] || "")')
+          if [ -z "$NOTES" ]; then
+            echo "No news entry for $VERSION, leaving the description empty."
+            exit 0
+          fi
+          gh release edit "v$VERSION" --notes "$NOTES"
+          echo "Release description set from common.news.$VERSION."
