@@ -9,7 +9,8 @@ control a window, send keyboard input or operate a media player.
 
 ## Project status
 
-Version 0.0.3 is a public test release.
+The current release is 0.0.5. The latest adapter version and the matching Windows
+companion are listed on the [releases page](https://github.com/ZockerFloh7/ioBroker.winctrl/releases).
 
 ## Requirements
 
@@ -177,8 +178,8 @@ an authenticated WinCtrl response was received.
 - HTTP is unencrypted: the token and command traffic are not protected in transit.
 - Use a trusted LAN or VPN; do not expose the command server through an Internet port forward.
 - Use the companion's IP whitelist and appropriate Windows firewall rules.
-- The token field is masked and listed in protectedNative. This does not mean that
-  the stored token has been encrypted by this adapter.
+- The token is encrypted in the object database (encryptedNative) and hidden from other
+  adapters (protectedNative). It is decrypted only for this adapter instance at start.
 - Protect ioBroker backups and configuration files containing credentials.
 - Rotate any token accidentally shared in a log, screenshot, repository or support request.
 - Actions can start applications, send input and close windows. Review plans before enabling
