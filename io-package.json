@@ -1,20 +1,20 @@
 {
   "common": {
     "name": "winctrl",
-    "version": "0.0.5",
+    "version": "0.0.6",
     "news": {
       "0.0.6": {
-        "en": "Screenshots: the adapter fetches a screenshot automatically after an action and stores it in the ioBroker file storage. This requires WinCtrl Companion 0.0.4 or newer on the PC.",
-        "de": "Screenshots: Der Adapter holt nach einer Aktion automatisch einen Screenshot ab und speichert ihn im ioBroker-Dateispeicher. Dafür wird der WinCtrl Companion ab Version 0.0.4 auf dem PC benötigt.",
-        "ru": "Скриншоты: адаптер автоматически загружает снимок экрана после действия и сохраняет его в файловом хранилище ioBroker. Для этого нужен WinCtrl Companion версии 0.0.4 или новее.",
-        "pt": "Capturas de ecrã: o adaptador obtém automaticamente uma captura após uma ação e guarda-a no armazenamento de ficheiros do ioBroker. Isto requer o WinCtrl Companion 0.0.4 ou mais recente.",
-        "nl": "Schermafbeeldingen: de adapter haalt na een actie automatisch een schermafbeelding op en bewaart die in de ioBroker-bestandsopslag. Hiervoor is WinCtrl Companion 0.0.4 of nieuwer nodig.",
-        "fr": "Captures d'écran : l'adaptateur récupère automatiquement une capture après une action et l'enregistre dans le stockage de fichiers ioBroker. Cela nécessite WinCtrl Companion 0.0.4 ou plus récent.",
-        "it": "Screenshot: l'adattatore recupera automaticamente uno screenshot dopo un'azione e lo salva nell'archivio file di ioBroker. È richiesto WinCtrl Companion 0.0.4 o successivo.",
-        "es": "Capturas de pantalla: el adaptador obtiene automáticamente una captura tras una acción y la guarda en el almacenamiento de archivos de ioBroker. Se requiere WinCtrl Companion 0.0.4 o posterior.",
-        "pl": "Zrzuty ekranu: adapter automatycznie pobiera zrzut ekranu po akcji i zapisuje go w magazynie plików ioBroker. Wymagany jest WinCtrl Companion 0.0.4 lub nowszy.",
-        "uk": "Скріншоти: адаптер автоматично завантажує знімок екрана після дії та зберігає його у файловому сховищі ioBroker. Для цього потрібен WinCtrl Companion 0.0.4 або новіший.",
-        "zh-cn": "截图：动作完成后，适配器会自动获取截图并保存到 ioBroker 文件存储中。这需要 PC 上安装 WinCtrl Companion 0.0.4 或更高版本。"
+        "en": "Screenshots: fetched automatically after an action and stored in the ioBroker file storage; requires WinCtrl Companion 0.0.4 or newer. The port of the Windows client (native.port) is no longer reported as a used resource.",
+        "de": "Screenshots: werden nach einer Aktion automatisch abgeholt und im ioBroker-Dateispeicher gespeichert; dafür wird der WinCtrl Companion ab 0.0.4 benötigt. Der Port des Windows-Clients (native.port) wird nicht mehr als belegte Ressource gemeldet.",
+        "ru": "Скриншоты: автоматически загружаются после действия и сохраняются в файловом хранилище ioBroker; требуется WinCtrl Companion 0.0.4 или новее. Порт Windows-клиента (native.port) больше не указывается как используемый ресурс.",
+        "pt": "Capturas de ecrã: obtidas automaticamente após uma ação e guardadas no armazenamento de ficheiros do ioBroker; requer o WinCtrl Companion 0.0.4 ou mais recente. A porta do cliente Windows (native.port) já não é indicada como recurso ocupado.",
+        "nl": "Schermafbeeldingen: worden na een actie automatisch opgehaald en in de ioBroker-bestandsopslag bewaard; hiervoor is WinCtrl Companion 0.0.4 of nieuwer nodig. De poort van de Windows-client (native.port) wordt niet meer als gebruikte bron gemeld.",
+        "fr": "Captures d'écran : récupérées automatiquement après une action et enregistrées dans le stockage de fichiers ioBroker ; nécessite WinCtrl Companion 0.0.4 ou plus récent. Le port du client Windows (native.port) n'est plus déclaré comme ressource utilisée.",
+        "it": "Screenshot: recuperati automaticamente dopo un'azione e salvati nell'archivio file di ioBroker; è richiesto WinCtrl Companion 0.0.4 o successivo. La porta del client Windows (native.port) non è più indicata come risorsa occupata.",
+        "es": "Capturas de pantalla: se obtienen automáticamente tras una acción y se guardan en el almacenamiento de archivos de ioBroker; se requiere WinCtrl Companion 0.0.4 o posterior. El puerto del cliente Windows (native.port) ya no se indica como recurso ocupado.",
+        "pl": "Zrzuty ekranu: są automatycznie pobierane po akcji i zapisywane w magazynie plików ioBroker; wymagany jest WinCtrl Companion 0.0.4 lub nowszy. Port klienta Windows (native.port) nie jest już zgłaszany jako zajęty zasób.",
+        "uk": "Скріншоти: автоматично завантажуються після дії та зберігаються у файловому сховищі ioBroker; потрібен WinCtrl Companion 0.0.4 або новіший. Порт клієнта Windows (native.port) більше не вказується як зайнятий ресурс.",
+        "zh-cn": "截图：动作完成后自动获取并保存到 ioBroker 文件存储；需要 WinCtrl Companion 0.0.4 或更高版本。Windows 客户端端口（native.port）不再作为占用资源报告。"
       },
       "0.0.5": {
         "en": "Translate state names, descriptions and log messages to English; move development notes to DEVELOPMENT.md",
