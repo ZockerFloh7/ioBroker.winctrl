@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "winctrl",
-    "version": "0.0.6",
+    "version": "0.0.7",
     "news": {
+      "0.0.7": {
+        "en": "Compact mode is supported: the adapter can run inside the js-controller process and needs less memory.",
+        "de": "Compact Mode wird unterstützt: der Adapter kann im js-controller-Prozess laufen und braucht weniger Speicher.",
+        "ru": "Поддерживается компактный режим: адаптер может работать в процессе js-controller и требует меньше памяти.",
+        "pt": "Modo compacto suportado: o adaptador pode ser executado no processo js-controller e precisa de menos memória.",
+        "nl": "Compacte modus wordt ondersteund: de adapter kan in het js-controller-proces draaien en heeft minder geheugen nodig.",
+        "fr": "Le mode compact est pris en charge : l'adaptateur peut tourner dans le processus js-controller et consomme moins de mémoire.",
+        "it": "Modalità compatta supportata: l'adattatore può essere eseguito nel processo js-controller e richiede meno memoria.",
+        "es": "Se admite el modo compacto: el adaptador puede ejecutarse dentro del proceso js-controller y necesita menos memoria.",
+        "pl": "Obsługa trybu kompaktowego: adapter może działać w procesie js-controller i zużywa mniej pamięci.",
+        "uk": "Підтримується компактний режим: адаптер може працювати в процесі js-controller і потребує менше пам'яті.",
+        "zh-cn": "支持紧凑模式：适配器可以运行在 js-controller 进程中，占用更少内存."
+      },
       "0.0.6": {
         "en": "Screenshots: fetched automatically after an action and stored in the ioBroker file storage; requires WinCtrl Companion 0.0.4 or newer. The port of the Windows client (native.port) is no longer reported as a used resource.",
         "de": "Screenshots: werden nach einer Aktion automatisch abgeholt und im ioBroker-Dateispeicher gespeichert; dafür wird der WinCtrl Companion ab 0.0.4 benötigt. Der Port des Windows-Clients (native.port) wird nicht mehr als belegte Ressource gemeldet.",
@@ -109,7 +122,7 @@
     "tier": 3,
     "connectionType": "local",
     "dataSource": "poll",
-    "compact": false,
+    "compact": true,
     "dependencies": [
       {
         "js-controller": ">=6.0.11"
