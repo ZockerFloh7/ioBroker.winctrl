@@ -1,6 +1,6 @@
 {
   "name": "iobroker.winctrl",
-  "version": "0.0.7",
+  "version": "0.1.0",
   "description": "Control Windows PCs through a local WinCtrl companion application",
   "author": {
     "name": "ZockerFloh7",
@@ -17,7 +17,8 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@iobroker/adapter-core": "^3.4.3"
+    "@iobroker/adapter-core": "^3.4.3",
+    "@iobroker/dm-utils": "^3.3.0"
   },
   "homepage": "https://github.com/ZockerFloh7/ioBroker.winctrl",
   "repository": {
@@ -51,7 +52,7 @@
     "typescript": "~5.9.3"
   },
   "scripts": {
-    "lint": "eslint main.js",
+    "lint": "eslint main.js lib",
     "check:syntax": "node --check main.js",
     "release": "release-script",
     "test:unit": "node --test main.test.js",
