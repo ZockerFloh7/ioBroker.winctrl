@@ -12,8 +12,8 @@ port, token and data points.
 
 ## Project status
 
-The current release is 0.1.0. The latest adapter version and the matching Windows
-companion are listed on the [releases page](https://github.com/ZockerFloh7/ioBroker.winctrl/releases).
+The current release is 0.1.0. The matching Windows companion is listed on the
+[companion releases page](https://github.com/ZockerFloh7/winctrl-companion/releases).
 
 ## Requirements
 
