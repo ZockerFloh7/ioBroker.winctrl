@@ -22,7 +22,6 @@ jobs:
         with:
           node-version: '22.x'
           lint: true
-          install-command: 'npm install --no-audit --no-fund'
 
   adapter-tests:
     needs: check-and-lint
@@ -38,7 +37,6 @@ jobs:
           node-version: ${{ matrix.node-version }}
           os: ${{ matrix.os }}
           extra-tests: 'npm run test:unit'
-          install-command: 'npm install --no-audit --no-fund'
 
   deploy:
     needs: [check-and-lint, adapter-tests]
@@ -55,4 +53,3 @@ jobs:
         with:
           node-version: '24'
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          install-command: 'npm install --no-audit --no-fund'
