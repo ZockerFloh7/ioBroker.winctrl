@@ -15,7 +15,7 @@ Version 0.0.3 is a public test release.
 
 - Node.js 22.19.0 or newer, as declared by this adapter's package.json.
 - An ioBroker installation compatible with the adapter's dependencies.
-- Download the Windows companion application: [WinCtrl Companion v0.0.3](https://github.com/ZockerFloh7/winctrl-companion/releases/download/v0.0.3/WinCtrl-0.0.3-windows-x64.exe).
+- Download the Windows companion application: [WinCtrl Companion v0.0.4](https://github.com/ZockerFloh7/winctrl-companion/releases/download/v0.0.4/WinCtrl-0.0.4-windows-x64.exe).
 - Network access from the ioBroker host to the Windows command-server port.
 - A configured command-server token.
 
@@ -101,8 +101,9 @@ that the action succeeded. Inspect status, response and lastError.
 
 ## Screenshots
 
-Requires a WinCtrl companion with the "Screenshot speichern" block and the
-/screenshot/last endpoint.
+Requires WinCtrl Companion 0.0.4 or newer, with the "Screenshot speichern" block and the
+/screenshot/last endpoint. Older companions answer with "does not support screenshots";
+update the companion on the PC in that case.
 
 1. Create a Windows action, e.g. with the trigger screenshot, that uses the block
    "Screenshot speichern".
@@ -206,11 +207,8 @@ See the repository's issue tracker for bug reports. Never include tokens in repo
 ## Changelog
 ### **WORK IN PROGRESS**
 
+- (GermanBluefox) Screenshots: fetched automatically after an action that took one, or manually with screenshot.fetch, and stored in the ioBroker file storage. This requires WinCtrl Companion 0.0.4 or newer; older companions answer with "does not support screenshots".
 - (@GermanBluefox) The port of the Windows client (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
-
-### **WORK IN PROGRESS**
-
-- (GermanBluefox) Screenshots: fetched automatically after an action that took one, or manually with screenshot.fetch, and stored in the ioBroker file storage.
 
 ### 0.0.5
 
