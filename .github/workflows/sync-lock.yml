@@ -1,0 +1,27 @@
+name: Sync lockfile
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update package-lock version
+        run: |
+          node -e 'const fs=require("fs");const raw=fs.readFileSync("package-lock.json","utf8");const l=JSON.parse(raw);const p=JSON.parse(fs.readFileSync("package.json","utf8"));l.version=p.version;l.packages[""].version=p.version;fs.writeFileSync("package-lock.json",JSON.stringify(l,null,2)+(raw.endsWith("\n")?"\n":""));'
+          git diff --stat
+
+      - name: Commit package-lock.json
+        run: |
+          if git diff --quiet package-lock.json; then echo "no change"; exit 0; fi
+          git config user.name "ZockerFloh7"
+          git config user.email "florian.hoeflmeir@web.de"
+          git add package-lock.json
+          git commit -m "Update package-lock.json version to 0.2.0"
+          git push
