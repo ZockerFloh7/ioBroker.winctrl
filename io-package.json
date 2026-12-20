@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "winctrl",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "news": {
+      "0.2.0": {
+        "en": "Search PCs in the local network: the device manager finds WinCtrl companions via UDP and adds the selected PC. Requires WinCtrl Companion 0.1.2 or newer, a command server on 0.0.0.0 and inbound UDP port 8085 in Windows Firewall.",
+        "de": "PCs im lokalen Netzwerk suchen: Der Konfigurationsmanager findet WinCtrl Companions per UDP und legt den gewählten PC an. Benoetigt WinCtrl Companion 0.1.2 oder neuer, einen Kommandoserver auf 0.0.0.0 und eingehend UDP-Port 8085 in der Windows-Firewall."
+      },
       "0.1.0": {
         "en": "Multiple Windows PCs per instance: add, edit and remove PCs in the device manager. Each PC gets its own data points. The PC from the old instance settings is taken over automatically.",
         "de": "Mehrere Windows-PCs pro Instanz: PCs im Konfigurationsmanager hinzufügen, bearbeiten und entfernen. Jeder PC bekommt eigene Datenpunkte. Der PC aus den alten Instanz-Einstellungen wird automatisch übernommen.",
@@ -49,7 +53,7 @@
         "pt": "Nomes de estados, descrições e mensagens de registo traduzidos para inglês; notas de desenvolvimento movidas para DEVELOPMENT.md",
         "nl": "Statusnamen, beschrijvingen en logberichten naar het Engels vertaald; ontwikkelnotities verplaatst naar DEVELOPMENT.md",
         "fr": "Noms des états, descriptions et messages de journal traduits en anglais ; notes de développement déplacées vers DEVELOPMENT.md",
-        "it": "Nomi degli stati, descrizioni e messaggi di log tradotti in inglese; note di sviluppo spostate in DEVELOPMENT.md",
+        "it": "Nomi degli stati, descrizioni e messaggi di log tradotti in inglese; note di sviluppo spostate verso DEVELOPMENT.md",
         "es": "Nombres de estados, descripciones y mensajes de registro traducidos al inglés; notas de desarrollo movidas a DEVELOPMENT.md",
         "pl": "Nazwy stanów, opisy i komunikaty dziennika przetłumaczono na angielski; uwagi programistyczne przeniesiono do DEVELOPMENT.md",
         "uk": "Назви станів, описи та повідомлення журналу перекладено англійською; нотатки для розробників перенесено до DEVELOPMENT.md",
