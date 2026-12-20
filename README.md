@@ -12,14 +12,14 @@ port, token and data points.
 
 ## Project status
 
-The current release is 0.1.0. The matching Windows companion is listed on the
+The current release is 0.2.0. The matching Windows companion is listed on the
 [companion releases page](https://github.com/ZockerFloh7/winctrl-companion/releases).
 
 ## Requirements
 
 - Node.js 22.19.0 or newer, as declared by this adapter's package.json.
 - An ioBroker installation compatible with the adapter's dependencies.
-- Download the Windows companion application: [WinCtrl Companion v0.0.4](https://github.com/ZockerFloh7/winctrl-companion/releases/download/v0.0.4/WinCtrl-0.0.4-windows-x64.exe).
+- Install the Windows companion application from the [companion releases page](https://github.com/ZockerFloh7/winctrl-companion/releases) (WinCtrl Companion 0.1.2 or newer for PC search).
 - Network access from the ioBroker host to the command-server port of each PC.
 - A configured command-server token on each PC.
 
@@ -74,7 +74,7 @@ list and enter its token. Name, address and port come from the answer.
 
 The search needs:
 
-- a companion version with UDP discovery (command server bound to 0.0.0.0),
+- WinCtrl Companion 0.1.2 or newer (UDP discovery, command server bound to 0.0.0.0),
 - the PC and the ioBroker host in the same local network,
 - inbound UDP port 8085 allowed in Windows Firewall on the PC,
 - host networking or forwarded UDP broadcasts when ioBroker runs in Docker.
@@ -248,6 +248,10 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for contributor information.
 See the repository's issue tracker for bug reports. Never include tokens in reports.
 
 ## Changelog
+### 0.2.0
+
+- (ZockerFloh7) Search PCs in the local network: the device manager sends a UDP probe on port 8085, lists every WinCtrl companion that answers and adds the selected PC. The token is still entered by hand. Requires WinCtrl Companion 0.1.2 or newer, a command server on 0.0.0.0 and inbound UDP port 8085 in Windows Firewall.
+
 ### 0.1.0
 
 - (ZockerFloh7) Multiple Windows PCs per instance: add, edit and remove PCs in the device manager. Each PC gets its own data points and its own screenshot file. The PC from the old instance settings is taken over automatically.
