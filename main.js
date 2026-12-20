@@ -3,7 +3,14 @@
 const utils = require('@iobroker/adapter-core');
 const { DeviceRunner } = require('./lib/runner');
 const { WinctrlDeviceManagement } = require('./lib/device-manager');
-const { makeBaseUrl, uniqueDeviceId, normalizeDevice, deviceFormSchema } = require('./lib/helpers');
+const { discoverPcs } = require('./lib/discovery');
+const {
+    makeBaseUrl,
+    uniqueDeviceId,
+    normalizeDevice,
+    deviceFormSchema,
+    discoveryFormSchema,
+} = require('./lib/helpers');
 
 const DEVICES_STATE = 'devices';
 
@@ -287,6 +294,65 @@ class Winctrl extends utils.Adapter {
         callback();
     }
 }
+
+Winctrl.prototype.discoverDevices = async function discoverDevices(context) {
+    let found;
+    try {
+        found = await discoverPcs();
+    } catch (error) {
+        await context.showMessage(`Search failed: ${error.message}`);
+        return { refresh: 'devices' };
+    }
+    if (!found.length) {
+        await context.showMessage({
+            en: 'No WinCtrl PC found. Check that the command server uses 0.0.0.0, the PC is in the same network, and Windows Firewall allows UDP port 8085.',
+            de: 'Kein WinCtrl-PC gefunden. Prüfe, ob der Kommandoserver auf 0.0.0.0 eingestellt ist, der PC im selben Netzwerk ist und die Windows-Firewall UDP-Port 8085 erlaubt.',
+        });
+        return { refresh: 'devices' };
+    }
+    const list = this.getDevicesList();
+    const choices = found.filter(
+        device => !list.some(item => item.host === device.host && Number(item.port) === device.port),
+    );
+    if (!choices.length) {
+        await context.showMessage({
+            en: 'All PCs found are already in the device list.',
+            de: 'Alle gefundenen PCs stehen schon in der Geräteliste.',
+        });
+        return { refresh: 'devices' };
+    }
+    const data = await context.showForm(discoveryFormSchema(choices), {
+        data: { device: `${choices[0].host}:${choices[0].port}`, token: '' },
+        title: { en: 'Add PC from network search', de: 'PC aus der Netzwerksuche hinzufügen' },
+    });
+    if (!data) {
+        return { refresh: 'devices' };
+    }
+    const chosen = choices.find(device => `${device.host}:${device.port}` === String(data.device));
+    if (!chosen) {
+        await context.showMessage('Select a PC from the list.');
+        return { refresh: 'devices' };
+    }
+    const token = String(data.token || '').trim();
+    if (!token) {
+        await context.showMessage('Enter the token configured in the companion.');
+        return { refresh: 'devices' };
+    }
+    const device = normalizeDevice({
+        id: uniqueDeviceId(
+            chosen.name,
+            list.map(item => item.id),
+        ),
+        name: chosen.name,
+        host: chosen.host,
+        port: chosen.port,
+        token,
+    });
+    await this.saveDevicesList([...list, device]);
+    await this.startRunner(device);
+    this.log.info(`Added PC from network search: ${device.name} (${device.host}:${device.port})`);
+    return { refresh: 'devices' };
+};
 
 Winctrl.prototype.addDeviceByForm = async function addDeviceByForm(context) {
     const list = this.getDevicesList();
