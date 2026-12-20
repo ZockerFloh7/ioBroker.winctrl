@@ -18,6 +18,8 @@ stubModule('@iobroker/adapter-core', {
 
 const h = require('./main.js').helpers;
 assert.ok(h, 'main.js muss seine helpers exportieren.');
+const discovery = require('./lib/discovery');
+const dgram = require('node:dgram');
 
 function result(code, data) {
     // Normalize cross-context prototypes before structural comparison.
@@ -111,6 +113,78 @@ test('/screenshot/last ist für den Screenshot-Abruf reserviert', () => {
     assert.throws(() => h.normalizeTrigger('screenshot/last'), /reserved/);
     assert.equal(h.normalizeTrigger('screenshot'), '/screenshot');
 });
+test('Erkennungsantwort wird geprüft und gelesen', () => {
+    const good = JSON.stringify({ service: 'winctrl', discover: 1, name: 'Buero-PC', port: 8085, app_version: '0.2.0' });
+    assert.deepEqual(discovery.parseDiscoveryResponse(good, '192.168.2.20'), {
+        name: 'Buero-PC',
+        host: '192.168.2.20',
+        port: 8085,
+        appVersion: '0.2.0',
+    });
+    for (const bad of [
+        'kaputt',
+        '{}',
+        JSON.stringify({ service: 'other', discover: 1, name: 'X', port: 8085 }),
+        JSON.stringify({ service: 'winctrl', discover: 2, name: 'X', port: 8085 }),
+        JSON.stringify({ service: 'winctrl', discover: 1, name: 'X', port: 0 }),
+        JSON.stringify({ service: 'winctrl', discover: 1, name: 'X', port: 70000 }),
+    ]) {
+        assert.equal(discovery.parseDiscoveryResponse(bad, '192.168.2.20'), null);
+    }
+    assert.equal(discovery.parseDiscoveryResponse(good, ''), null);
+});
+
+test('Broadcast-Adresse wird aus IP und Maske berechnet', () => {
+    assert.equal(discovery.broadcastOf('192.168.2.20', '255.255.255.0'), '192.168.2.255');
+    assert.equal(discovery.broadcastOf('10.1.5.3', '255.255.0.0'), '10.1.255.255');
+    assert.equal(discovery.broadcastOf('kaputt', '255.255.255.0'), null);
+});
+
+test('Formular für gefundene PCs enthält Auswahl und Token', () => {
+    const schema = h.discoveryFormSchema([
+        { name: 'Buero', host: '192.168.2.20', port: 8085 },
+        { name: 'Wohnzimmer', host: '192.168.2.21', port: 8086 },
+    ]);
+    const options = schema.items.device.options;
+    assert.equal(options.length, 2);
+    assert.equal(options[0].value, '192.168.2.20:8085');
+    assert.match(options[1].label, /Wohnzimmer/);
+    assert.equal(schema.items.token.type, 'password');
+});
+
+test('Netzwerksuche findet einen antwortenden PC per UDP', async () => {
+    const server = dgram.createSocket('udp4');
+    server.on('message', (msg, rinfo) => {
+        const request = JSON.parse(msg.toString('utf8'));
+        if (request.service === 'winctrl' && request.discover === 1) {
+            const reply = Buffer.from(
+                JSON.stringify({ service: 'winctrl', discover: 1, name: 'Test-PC', port: 18085, app_version: '0.2.0' }),
+            );
+            server.send(reply, rinfo.port, rinfo.address);
+        }
+    });
+    await new Promise(resolve => server.bind(0, '127.0.0.1', resolve));
+    try {
+        const found = await discovery.discoverPcs({
+            port: server.address().port,
+            hosts: ['127.0.0.1'],
+            timeoutMs: 300,
+        });
+        assert.equal(found.length, 1);
+        assert.equal(found[0].name, 'Test-PC');
+        assert.equal(found[0].host, '127.0.0.1');
+        assert.equal(found[0].port, 18085);
+        assert.equal(found[0].appVersion, '0.2.0');
+    } finally {
+        server.close();
+    }
+});
+
+test('Netzwerksuche ohne Antwort liefert eine leere Liste', async () => {
+    const found = await discovery.discoverPcs({ port: 1, hosts: ['127.0.0.1'], timeoutMs: 150 });
+    assert.deepEqual(found, []);
+});
+
 test('Aktionsantwort mit screenshot-Objekt löst Abruf aus', () => {
     assert.equal(h.hasNewScreenshot({ status: 2, screenshot: { url: '/screenshot/last' } }), true);
     for (const data of [null, { status: 2 }, { status: 2, screenshot: null }, { status: 2, screenshot: 'ja' }]) {
