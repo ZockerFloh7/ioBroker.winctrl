@@ -21,6 +21,8 @@ class Winctrl extends utils.Adapter {
         this.stopping = false;
         this.devices = new Map();
         this.runners = new Map();
+        this.connectedDevices = new Set();
+        this.connectionState = null;
         this.on('ready', this.onReady.bind(this));
         this.on('stateChange', this.onStateChange.bind(this));
         this.on('unload', this.onUnload.bind(this));
@@ -35,6 +37,18 @@ class Winctrl extends utils.Adapter {
         await this.setObjectNotExistsAsync('info', {
             type: 'channel',
             common: { name: 'Information' },
+            native: {},
+        });
+        await this.setObjectNotExistsAsync('info.connection', {
+            type: 'state',
+            common: {
+                name: 'Connection to a Windows PC',
+                type: 'boolean',
+                role: 'indicator.connected',
+                read: true,
+                write: false,
+                def: false,
+            },
             native: {},
         });
         await this.setObjectNotExistsAsync('info.discoveryNetwork', {
@@ -62,6 +76,7 @@ class Winctrl extends utils.Adapter {
             },
             native: {},
         });
+        await this.setAdapterConnection(false);
         await this.subscribeStatesAsync('*');
         // The device manager handles all sendTo messages starting with "dm:".
         this.deviceManagement = new WinctrlDeviceManagement(this, true);
@@ -135,7 +150,41 @@ class Winctrl extends utils.Adapter {
         if (runner) {
             await runner.stop();
             this.runners.delete(deviceId);
+            this.connectedDevices.delete(deviceId);
+            await this.updateAdapterConnection();
         }
+    }
+
+    // The instance state is true while at least one configured PC answers.
+    async setDeviceConnection(deviceId, connected) {
+        if (connected) {
+            this.connectedDevices.add(deviceId);
+        } else {
+            this.connectedDevices.delete(deviceId);
+        }
+        await this.updateAdapterConnection();
+    }
+
+    async updateAdapterConnection() {
+        if (this.stopping) {
+            return;
+        }
+        let connected = false;
+        for (const deviceId of this.runners.keys()) {
+            if (this.connectedDevices.has(deviceId)) {
+                connected = true;
+                break;
+            }
+        }
+        await this.setAdapterConnection(connected);
+    }
+
+    async setAdapterConnection(connected) {
+        if (this.connectionState === connected) {
+            return;
+        }
+        this.connectionState = connected;
+        await this.setStateAsync('info.connection', { val: connected, ack: true });
     }
 
     async deleteDevice(deviceId) {
@@ -306,6 +355,8 @@ class Winctrl extends utils.Adapter {
                 await runner.stop();
             }
             this.runners.clear();
+            this.connectedDevices.clear();
+            await this.setAdapterConnection(false);
         } catch (error) {
             this.log.debug(`Unload: ${error.message}`);
         }

@@ -113,6 +113,7 @@ device name, in lower case letters with underscores instead of spaces.
 
 | Data point | Type | Writable | Meaning |
 | --- | --- | --- | --- |
+| info.connection | boolean | no | true while at least one configured PC answers the connection check |
 | office.command | string | yes | Action trigger to execute, e.g. netflix or /media/pause |
 | office.status | number | no | 0 = failed, 1 = request running, 2 = success |
 | office.response | string | no | Action return value on success, otherwise a diagnostic message |
@@ -217,9 +218,12 @@ The companion should provide an authenticated /ping endpoint. The adapter recogn
 Pong response. It also supports one specific legacy WinCtrl JSON 404 response for older
 companions without a native ping endpoint; arbitrary HTTP 404 responses are not accepted.
 
-info.connection is the latest observation, not a persistent connection or a guarantee
-that the next action will succeed. An execution failure can still leave it true when
-an authenticated WinCtrl response was received.
+The instance data point `info.connection` is true while at least one configured PC
+answers the connection check. It is false when no PC answers or no PC is configured.
+
+The PC data point `info.connection` is the latest observation, not a persistent
+connection or a guarantee that the next action will succeed. An execution failure can
+still leave it true when an authenticated WinCtrl response was received.
 
 ## Security
 
