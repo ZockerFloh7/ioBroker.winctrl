@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "winctrl",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "news": {
+      "0.2.1": {
+        "en": "PC search without broadcast: enter a network (for example 192.168.2) in the search dialog. The adapter then queries each address directly over UDP. This also works when ioBroker runs in Docker with bridge networking. The last network is remembered.",
+        "de": "PC-Suche ohne Rundruf: Im Suchdialog ein Netzwerk angeben (zum Beispiel 192.168.2). Der Adapter fragt dann jede Adresse direkt per UDP ab. Das funktioniert auch, wenn ioBroker in Docker mit Bridge-Netzwerk laeuft. Das letzte Netzwerk wird gemerkt."
+      },
       "0.2.0": {
         "en": "Search PCs in the local network: the device manager finds WinCtrl companions via UDP and adds the selected PC. Requires WinCtrl Companion 0.1.2 or newer, a command server on 0.0.0.0 and inbound UDP port 8085 in Windows Firewall.",
         "de": "PCs im lokalen Netzwerk suchen: Der Konfigurationsmanager findet WinCtrl Companions per UDP und legt den gewählten PC an. Benoetigt WinCtrl Companion 0.1.2 oder neuer, einen Kommandoserver auf 0.0.0.0 und eingehend UDP-Port 8085 in der Windows-Firewall."

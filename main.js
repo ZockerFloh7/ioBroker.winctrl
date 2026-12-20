@@ -3,12 +3,13 @@
 const utils = require('@iobroker/adapter-core');
 const { DeviceRunner } = require('./lib/runner');
 const { WinctrlDeviceManagement } = require('./lib/device-manager');
-const { discoverPcs } = require('./lib/discovery');
+const { discoverPcs, parseNetworkTargets } = require('./lib/discovery');
 const {
     makeBaseUrl,
     uniqueDeviceId,
     normalizeDevice,
     deviceFormSchema,
+    discoveryNetworkSchema,
     discoveryFormSchema,
 } = require('./lib/helpers');
 
@@ -29,6 +30,23 @@ class Winctrl extends utils.Adapter {
         await this.setForeignObjectNotExistsAsync(this.namespace, {
             type: 'meta',
             common: { name: 'WinCtrl files', type: 'meta.user' },
+            native: {},
+        });
+        await this.setObjectNotExistsAsync('info', {
+            type: 'channel',
+            common: { name: 'Information' },
+            native: {},
+        });
+        await this.setObjectNotExistsAsync('info.discoveryNetwork', {
+            type: 'state',
+            common: {
+                name: 'Network used for the last PC search',
+                type: 'string',
+                role: 'text',
+                read: true,
+                write: false,
+                def: '',
+            },
             native: {},
         });
         await this.setObjectNotExistsAsync(DEVICES_STATE, {
@@ -296,17 +314,46 @@ class Winctrl extends utils.Adapter {
 }
 
 Winctrl.prototype.discoverDevices = async function discoverDevices(context) {
+    let savedNetwork = '';
+    try {
+        const state = await this.getStateAsync('info.discoveryNetwork');
+        savedNetwork = state && typeof state.val === 'string' ? state.val : '';
+    } catch (error) {
+        this.log.debug(`Discovery network could not be read: ${error.message}`);
+    }
+    const input = await context.showForm(discoveryNetworkSchema(), {
+        data: { network: savedNetwork },
+        title: { en: 'Search PCs in the network', de: 'PCs im Netzwerk suchen' },
+    });
+    if (!input) {
+        return { refresh: 'devices' };
+    }
+    const networkText = String(input.network || '').trim();
+    let hosts = [];
+    if (networkText) {
+        try {
+            hosts = parseNetworkTargets(networkText);
+        } catch (error) {
+            await context.showMessage(error.message);
+            return { refresh: 'devices' };
+        }
+        try {
+            await this.setStateAsync('info.discoveryNetwork', { val: networkText, ack: true });
+        } catch (error) {
+            this.log.debug(`Discovery network could not be saved: ${error.message}`);
+        }
+    }
     let found;
     try {
-        found = await discoverPcs();
+        found = await discoverPcs(hosts.length ? { hosts } : {});
     } catch (error) {
         await context.showMessage(`Search failed: ${error.message}`);
         return { refresh: 'devices' };
     }
     if (!found.length) {
         await context.showMessage({
-            en: 'No WinCtrl PC found. Check that the command server uses 0.0.0.0, the PC is in the same network, and Windows Firewall allows UDP port 8085.',
-            de: 'Kein WinCtrl-PC gefunden. Prüfe, ob der Kommandoserver auf 0.0.0.0 eingestellt ist, der PC im selben Netzwerk ist und die Windows-Firewall UDP-Port 8085 erlaubt.',
+            en: 'No WinCtrl PC found. Check that the command server uses 0.0.0.0, Windows Firewall allows inbound UDP port 8085, and the network address is correct. In Docker with bridge networking, enter your LAN network, for example 192.168.2.',
+            de: 'Kein WinCtrl-PC gefunden. Prüfe, ob der Kommandoserver auf 0.0.0.0 eingestellt ist, die Windows-Firewall eingehend UDP-Port 8085 erlaubt und die Netzwerkangabe stimmt. In Docker mit Bridge-Netzwerk das LAN-Netz angeben, zum Beispiel 192.168.2.',
         });
         return { refresh: 'devices' };
     }

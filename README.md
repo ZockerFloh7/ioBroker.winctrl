@@ -12,7 +12,7 @@ port, token and data points.
 
 ## Project status
 
-The current release is 0.2.0. The matching Windows companion is listed on the
+The current release is 0.2.1. The matching Windows companion is listed on the
 [companion releases page](https://github.com/ZockerFloh7/winctrl-companion/releases).
 
 ## Requirements
@@ -68,16 +68,24 @@ settings. Open the devices tab, expand the winctrl instance and press **Add PC**
 
 ### Search PCs in the network
 
-Press **Search PCs** in the devices tab instead of **Add PC**. The adapter sends a UDP
-probe on port 8085 and lists every WinCtrl companion that answers. Pick a PC from the
-list and enter its token. Name, address and port come from the answer.
+Press **Search PCs** in the devices tab instead of **Add PC**. The adapter first asks
+for a network. Enter your LAN network, for example `192.168.2` or `192.168.2.0/24`.
+The adapter then sends a UDP probe on port 8085 directly to each address in that network
+and lists every WinCtrl companion that answers. Pick a PC from the list and enter its
+token. Name, address and port come from the answer. The last network is remembered.
+
+Leave the network field empty to use a broadcast search instead. Broadcast only works
+when the ioBroker host is in the same network segment. With bridge networking in Docker,
+enter your LAN network; the direct (unicast) scan works through the Docker NAT, and no
+host networking or UDP port mapping is needed.
 
 The search needs:
 
 - WinCtrl Companion 0.1.2 or newer (UDP discovery, command server bound to 0.0.0.0),
-- the PC and the ioBroker host in the same local network,
-- inbound UDP port 8085 allowed in Windows Firewall on the PC,
-- host networking or forwarded UDP broadcasts when ioBroker runs in Docker.
+- inbound UDP port 8085 allowed in Windows Firewall on the PC (the installer rule covers
+  private and domain networks; set the network to Private or allow UDP 8085 for Public),
+- for the scan: the LAN network entered in the search dialog (one /24 or a smaller range;
+  up to 1024 addresses per search).
 
 The answer contains only the computer name, the command-server port and the companion
 version. The token is never sent by the search; you always enter it by hand. If the

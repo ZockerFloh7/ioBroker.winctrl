@@ -140,6 +140,32 @@ test('Broadcast-Adresse wird aus IP und Maske berechnet', () => {
     assert.equal(discovery.broadcastOf('kaputt', '255.255.255.0'), null);
 });
 
+test('Netzwerkangabe wird in Unicast-Ziele umgewandelt', () => {
+    const hosts = discovery.parseNetworkTargets('192.168.2');
+    assert.equal(hosts.length, 254);
+    assert.equal(hosts[0], '192.168.2.1');
+    assert.equal(hosts[253], '192.168.2.254');
+    assert.deepEqual(discovery.parseNetworkTargets('192.168.2.10'), ['192.168.2.10']);
+    assert.deepEqual(discovery.parseNetworkTargets('192.168.2.0/30'), ['192.168.2.1', '192.168.2.2']);
+    assert.deepEqual(discovery.parseNetworkTargets('10.0.0.5/32'), ['10.0.0.5']);
+    const two = discovery.parseNetworkTargets('192.168.2, 192.168.3.7;192.168.4.0/30');
+    assert.equal(two.length, 257);
+    assert.ok(two.includes('192.168.3.7'));
+    assert.ok(two.includes('192.168.4.2'));
+    assert.deepEqual(discovery.parseNetworkTargets('   '), []);
+    assert.deepEqual(discovery.parseNetworkTargets(null), []);
+    assert.throws(() => discovery.parseNetworkTargets('192.168.2.300'), /Invalid/);
+    assert.throws(() => discovery.parseNetworkTargets('nope'), /Invalid/);
+    assert.throws(() => discovery.parseNetworkTargets('192.168.0.0/16'), /too large/);
+    assert.throws(() => discovery.parseNetworkTargets('10.0.0.0/21'), /too large/);
+});
+
+test('Suchformular fragt nach dem Netzwerk', () => {
+    const schema = h.discoveryNetworkSchema();
+    assert.equal(schema.items.network.type, 'text');
+    assert.ok(schema.items.network.help.de.includes('Docker'));
+});
+
 test('Formular für gefundene PCs enthält Auswahl und Token', () => {
     const schema = h.discoveryFormSchema([
         { name: 'Buero', host: '192.168.2.20', port: 8085 },
@@ -175,6 +201,32 @@ test('Netzwerksuche findet einen antwortenden PC per UDP', async () => {
         assert.equal(found[0].host, '127.0.0.1');
         assert.equal(found[0].port, 18085);
         assert.equal(found[0].appVersion, '0.2.0');
+    } finally {
+        server.close();
+    }
+});
+
+test('Unicast-Suche über ein Netzwerk findet einen antwortenden PC', async () => {
+    const server = dgram.createSocket('udp4');
+    server.on('message', (msg, rinfo) => {
+        const request = JSON.parse(msg.toString('utf8'));
+        if (request.service === 'winctrl' && request.discover === 1) {
+            const reply = Buffer.from(
+                JSON.stringify({ service: 'winctrl', discover: 1, name: 'Netz-PC', port: 8085, app_version: '0.2.1' }),
+            );
+            server.send(reply, rinfo.port, rinfo.address);
+        }
+    });
+    await new Promise(resolve => server.bind(0, '127.0.0.1', resolve));
+    try {
+        const found = await discovery.discoverPcs({
+            port: server.address().port,
+            hosts: discovery.parseNetworkTargets('127.0.0.0/30'),
+            timeoutMs: 300,
+        });
+        assert.equal(found.length, 1);
+        assert.equal(found[0].name, 'Netz-PC');
+        assert.equal(found[0].host, '127.0.0.1');
     } finally {
         server.close();
     }
