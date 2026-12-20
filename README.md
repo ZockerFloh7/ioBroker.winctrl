@@ -66,6 +66,23 @@ settings. Open the devices tab, expand the winctrl instance and press **Add PC**
 | Port | Command-server TCP port; default 8085 |
 | Token | The exact token configured in the Windows companion |
 
+### Search PCs in the network
+
+Press **Search PCs** in the devices tab instead of **Add PC**. The adapter sends a UDP
+probe on port 8085 and lists every WinCtrl companion that answers. Pick a PC from the
+list and enter its token. Name, address and port come from the answer.
+
+The search needs:
+
+- a companion version with UDP discovery (command server bound to 0.0.0.0),
+- the PC and the ioBroker host in the same local network,
+- inbound UDP port 8085 allowed in Windows Firewall on the PC,
+- host networking or forwarded UDP broadcasts when ioBroker runs in Docker.
+
+The answer contains only the computer name, the command-server port and the companion
+version. The token is never sent by the search; you always enter it by hand. If the
+command server is bound to 127.0.0.1, discovery is off and the PC must be added by hand.
+
 Each row in the device list shows the connection state. The actions on a row are
 **Fetch the last screenshot**, **Edit settings** and **Remove**. Removing a PC deletes its
 data points and its stored screenshot.
@@ -214,6 +231,7 @@ an authenticated WinCtrl response was received.
 | Symptom | Check |
 | --- | --- |
 | No PC in the device list | Add one in the device manager tab ("Devices"). |
+| Search finds no PC | Check that the command server uses 0.0.0.0, the PC is in the same network, Windows Firewall allows UDP port 8085, and Docker uses host networking. |
 | HTTP 401 or 403 | Check both the token and the Windows companion's IP whitelist. The current adapter uses a generic authentication message for these response codes. |
 | Unknown or disabled action | Check the trigger spelling and whether the Windows action is enabled. |
 | HTTP 409 | Another Windows action is running; the new action was not started. |
