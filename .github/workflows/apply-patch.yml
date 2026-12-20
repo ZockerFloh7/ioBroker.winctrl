@@ -20,7 +20,6 @@ jobs:
           git apply --whitespace=nowarn /tmp/patch.diff
           git rm .github/workflows/apply-patch.yml
           git add -A
-          git -c user.name=ZockerFloh7 -c user.email=florian.hoeflmeir@web.de commit -m "Add unicast network scan for PC search (0.2.1)" -m "🤖 Generated with Freebuff
-
-Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          printf '%s\n' 'Add unicast network scan for PC search (0.2.1)' '' 'Generated with Freebuff' '' 'Co-Authored-By: Freebuff <noreply@freebuff.com>' > /tmp/msg.txt
+          git -c user.name=ZockerFloh7 -c user.email=florian.hoeflmeir@web.de commit -F /tmp/msg.txt
           git push origin HEAD:main
