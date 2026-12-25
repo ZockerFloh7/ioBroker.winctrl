@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "winctrl",
-    "version": "0.2.2",
+    "version": "0.2.3",
     "news": {
+      "0.2.3": {
+        "en": "PC search can be started again without changing the remembered network.",
+        "de": "Die PC-Suche laesst sich erneut starten, ohne das gemerkte Netzwerk zu aendern."
+      },
       "0.2.2": {
         "en": "Instance connection state: info.connection is now true while at least one configured PC answers.",
         "de": "Verbindungsstatus der Instanz: info.connection ist jetzt true, solange mindestens ein eingerichteter PC antwortet."

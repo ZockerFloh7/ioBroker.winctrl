@@ -375,6 +375,8 @@ Winctrl.prototype.discoverDevices = async function discoverDevices(context) {
     const input = await context.showForm(discoveryNetworkSchema(), {
         data: { network: savedNetwork },
         title: { en: 'Search PCs in the network', de: 'PCs im Netzwerk suchen' },
+        // A new search must work with an unchanged network, so keep OK enabled.
+        ignoreApplyDisabled: true,
     });
     if (!input) {
         return { refresh: 'devices' };
