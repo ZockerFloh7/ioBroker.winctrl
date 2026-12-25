@@ -1,0 +1,65 @@
+name: Apply search port
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          rm -f /tmp/fix.b64
+          echo 'H4sIAAAAAAACA9VZbW/bOBL+7l8xuzis7dpm7TRJk/TSa96KC7pNjSbdxWFx2FISZWsjiS5J1Unb/Jv7Gfutf+xmSEqWbKdJcej1' >> /tmp/fix.b64
+          echo 'Li3iSCSHnGeeeaOjJI5hMJgkBvjD1ycHxy9PWBZBsPi7leSRuIJ4O4jjOGBsFAVDHm3DaDjc3txsDQaD+spWr9drrH72DAaPh/3R' >> /tmp/fix.b64
+          echo 'EHr0sQn4QgtjknyiGbyaiRzMVEAk3ieh0GB40AdxNeN5ZN/Pkzw0KoUk14bnoQAamCmhNTx4cBBFMD568KAFLRj7d+eCq3CKr/WD' >> /tmp/fix.b64
+          echo 'B7hqWbgVJHgEMq4JYHCB03jEZ0YoiBOlEQ59qVsQSwUccmHmUl0yOMlpwrUsFPx8cFa+79tp4opns1TA29HuBhtt77CNt4CvF49s' >> /tmp/fix.b64
+          echo '+HBj8y1rDeqb4flyBCSPNO7z5niMyslAgMxhJpWBneHOFkSJEqFJr8FIEBy141Fk1bX6cVOeozUgdNJEGw3ivVDX8GuSHxF8ocwQ' >> /tmp/fix.b64
+          echo '0kT6+TzXc6EQ/3ESXuK+4yOIlcwsWLQcTWAVTYxuDYy8xCOSZDkzKIKneBLEhGeCwc+Cvxd2HT0jdCKNQGQzYw9baDeG8t2w34QO' >> /tmp/fix.b64
+          echo 'SidgcOA1sWYlhfGki3lQTiPEUq4rTSHRoEQmskAoEbFW7x6Q3hdFqEBs9e6HIm2uHe+ihKdyAjzVEqacDlBRktRr9Tp4oC5S0yLF' >> /tmp/fix.b64
+          echo '4NQgO2NepGgyPJc1N+3f0A+9wEwdyCUR3yCyHHeLY5yQo1wLnsxRvfnU+5Q/kj8mUYrnEgeUAwUXNIlrpkoWE1wAxzK8FMoLzfhs' >> /tmp/fix.b64
+          echo 'ht7q1FxAwNM5v9YWKJFb6aVUpwU6WhIJwi6Sc40muptr8NVUQwvdxTX4eqq1eg2u0QK9sCFwJRrkw+hTO5tftMYTOARK8igk2V6e' >> /tmp/fix.b64
+          echo 'j0YMDqsRZ0MUgdGnMmUicQKaBKYSpyS6jGyaNC231GKSIZYMMUe6BCqJJtUgGpDWOMP2bVTe2N7tP4bexuNH+EFR2SRpCqnVBNOB' >> /tmp/fix.b64
+          echo 'UYVwB+D4vyCnMknIDdKx9AeEcyZz1GzOia6hSN5bPD7B+TUqjsB+gqOpQLN/opeUKvxvejyTZKtGiLaEwCGKyzIXS4MZz/mE/BvD' >> /tmp/fix.b64
+          echo 'eOfHYxfUf+wyFDfALR2icUJ+n1vZ5e7WW41jb+asqdCxySgahsz+65fkWQ9uvyQyPMcwMkdiogOk9Nxgfd+SBfODI7VwSUwlk6lZ' >> /tmp/fix.b64
+          echo '+O6d5vEesZxmntT4E0lBWhpwDA2VRGa75XB2cEGY9P5/MFl2sf8aRgjH3y8uxrA5HFGu3hw+qgAKpI+5i6BET6XKVSBsazgdo6Mk' >> /tmp/fix.b64
+          echo 'RhB7fZgsFIXlKiVZVDlMRC5UEtbdiUJphmEJmW2DMQ5osfCsUEZC+5O+yS9zOc/poFGieZAilDy0EhZWxfMitOQmeibSlECjo6Mj' >> /tmp/fix.b64
+          echo '28hfV8GvReOK3EprIrJLjugTxuoSVeQ5Cn/ig968HKJQQJhjuaaMExnVa8w0CR5ORTqjxPmHxlKx+cJXm0G8M4x3R4zFmzuxiJeq' >> /tmp/fix.b64
+          echo 'zaUlruRcemkj3HC7v40RDj9GuxTi4iJ3p0T8Qkm5/czR5jyciox3uvCxBcs/OtuD0UZ/deBKrxm46bd69Wei8x6K7S2vNtczsQft' >> /tmp/fix.b64
+          echo 'vKA00u6vTkh5IFJcitbBebUiAmwN0e5jXKSBIpzW3q4cgH4Il7WHoB8rvvJYrIu90zt/ZHDs6pM968xs3Unpx54FpQzGJCVCzoyP' >> /tmp/fix.b64
+          echo 'BnQ2zNznWLpHXEVfELHu1FmCJxutG+BXe7C9tfVoa81gaa7VVbj/5pr3pRl7S+dZ+fvmSQtummzOeJI7Gvu/PH+j0UYUhruMBREX' >> /tmp/fix.b64
+          echo 'u7uPm/wt5zrilk/EWErFPZePW+j7WB1AgWlZwz6GhHcFhtlO+1kiA1sMPPTRZRBKJdrdJ+WKj+By42t0UbTDTX0xs36i7Ehjya+u' >> /tmp/fix.b64
+          echo '0XIrX9pMS8XEutUuHQ98OiYpg1JK6VfjUPdhxpUW3sEuuJoIrPDWiSt9kST1KhVOz49e/XLy+h+/j1+9vuj/55JLTVueQpfikGvx' >> /tmp/fix.b64
+          echo 'RqXeukWevCuE0/80ciXS9iOKH/h7tEPhI8SyUJdIYdlsbI9hDcQOfKT/uBIOGs85Rvz36CofGwQjxcsHPudUfU0TzbBPfhX8gU3L' >> /tmp/fix.b64
+          echo 'mTQnV9SRHOjrPOy0kzyWrNKOPA6jwZJ7+/iCcdiIZY+jnC/ztRGBaud6PMDMFZWJybVgVWhY58d3RjUlU5rwnqeFWDuO5fCeLT7X' >> /tmp/fix.b64
+          echo 'DM4VZtk9iLG9WjeMndTeMnFW3Lp3mzl6dXPAV5jj+OSX06OT89/PLw4uTvrLDFiyA6y3g3X+xxv9HXT/nU3PN880hv2rkSSnsrkv' >> /tmp/fix.b64
+          echo 'fpHynI6wmtj8hA6S3iBRq8R2A1hzYB7pCKWkauQ7qyM2rywSQTHpvD0u+VVVaaEssKeh7B4Ib6i/fLSCmC9hbt6W2N04PFOBpQB2' >> /tmp/fix.b64
+          echo 'FJFNC/tL1vG0N7hHjYrOUS1gpODCAOjn5/T2di+oO5ITM3P7nllCdpzQn35y0hmysL4iiaHjJrJEnyJwGN46JKBLS6ykp/swqh7+' >> /tmp/fix.b64
+          echo 'uu+yUHfZkeoa08zaHh6XVTv07raD71rvZQS3S6uGRJLPClMB6onB9FTOn0uVdW4riYjQg8rDuOFUknhG7DlN/YqGd31xZt+XRQuc' >> /tmp/fix.b64
+          echo '6uHQJIZiRLPwGR9VPYgXWRZAdiQDFP0BG3hsg6noyNsNkQ8fwoGtUn2TkRXatwX2agU7XHSgKc8nGOyq7kZLuBRiBq9eVAXyQmIy' >> /tmp/fix.b64
+          echo 'yTHrHsxm6fWxL8bLsGV9eWdEqQMbiv7G6Bv5MtH1B2vVhh8rYQqVI3xKxNhHTBEifwHatiVMjYXrXMQKZJb1nkV2n1v84tMn7wro' >> /tmp/fix.b64
+          echo 'FuXfT9d4xSrpXjqydpZcx9rcXbPyxq1LgGYR2IiNbD9jd1ipJC0fDhODPi6SHCdXxfGHOYI5tcuLcjnNmYhA5A05jWR8B5a9GpaE' >> /tmp/fix.b64
+          echo 'kt3qh/39BbGbnt2Mc6vp5Y7ohq4IGLL2/N0dDy8d5Zpn/kJo+drwYtX4QnypB7R6qPEudIG2RmKdY0eaTzyxylyCZGm3uwyHsk6Z' >> /tmp/fix.b64
+          echo 'MyhZ0AUX+cJv/3yyYHlNXtcny83h0DrYo8fu9uob+JczVwVcLIk5Zfys1aOdpYzPGOtYNVgq8gmGl7+h3ZxeN0C1RndNj7hUGSAZ' >> /tmp/fix.b64
+          echo 'yNGUNXdJj/INC7DL6NDb7nJBkaLHLC1svLt9Kcq/SDIhC7PY0L9oLLLgj0ZUqWxu7va/WaFSi3EWeQ9mI9R9KaoMVqLKmaxuLukS' >> /tmp/fix.b64
+          echo '2gr9qtuw2667kjyw3Fhz7VW/Eq6+b6DbI0VfRjA4LS+0XCJaufG67Z6reXO/+IoJI9lgJSK+wEBXqj5A1ScCzRBh3IOx+vxnLPog' >> /tmp/fix.b64
+          echo 'A9uyv3DaS689L+JSeRcrtRFpSvfPhhqy6iZpUAFiZ2GYtVi4qwD7ZYBQKS8CY2MvLSyTNWZcTnHGJFnWQCNDux5aMAZVYo+4Jgjs' >> /tmp/fix.b64
+          echo 'C+AudPfhQ5HBoUj0LBFpE4jed2YAdHzbVE9jtXvQ7nejSO9/kCIdSeIjl7ftJGvgWhLvfh8awdq+8H5V1uplkUGEajdG/tFfG22N' >> /tmp/fix.b64
+          echo 'wu2taIOxYGs7CEfBmmujckHt7qh8RZEZT05pkT7cd+002LGXhMiGrEi5gljxCeZo+go0EovCGcuLThf2n5YBlmu0sWHysqNtK8Cw' >> /tmp/fix.b64
+          echo '9850mcAZ3SliDcEw9KdFhBG87TBvdwkmi1Wrd/fuVYVGpiovCi0jauepFavuLJhPpuy2jsUXJ/784l3B06YK9isGSlP96qbinouy' >> /tmp/fix.b64
+          echo 'BKkyuu9kftX3pXBzwTKkdvYqnhYEQrNn67uWt+XzCsnPf6rKUYXtkDASTD//C/3voNBzPk2tp1zQFxjL1r0dTZLvofxtwfeP5c3Q' >> /tmp/fix.b64
+          echo 'YSGURGlU0ODjwlU2hu2yr7MOjf3XvwGGqxRnXiIAAA==' >> /tmp/fix.b64
+          base64 -d /tmp/fix.b64 | gunzip > /tmp/fix.patch
+          git apply /tmp/fix.patch
+          printf '%s\n' \
+            '2d3a437ba3b4312857721e3532f4a62936eb5d4fed0d1f975ee5a987ffe14e11  README.md' \
+            '9c12dd20340dfa51d7e3c166fffbeef0de8d4af2b3da7e87cd10feb81f3a8438  lib/helpers.js' \
+            'af3c65e6d1928fa0e8978e43c56228ab4494a31ad9ceaeb04df249855b611da5  main.js' \
+            'a2d6391cfcf121be056b8bda67e2d0f28dd00285de5cbe0b13938688bc5b72eb  main.test.js' | sha256sum -c
+          git config user.name "ZockerFloh7"
+          git config user.email "florian.hoeflmeir@web.de"
+          git add README.md lib/helpers.js main.js main.test.js
+          git commit -m "Allow a custom search port for PC discovery"
+          git push origin main
