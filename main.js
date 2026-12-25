@@ -233,7 +233,7 @@ class Winctrl extends utils.Adapter {
                 read: true,
                 write: true,
                 def: '',
-                desc: 'netflix or /netflix, also paths such as media/pause',
+                desc: 'netflix or /netflix, also paths such as media/pause and triggers with parameters such as /text_einfuegen?text=Hello',
             },
             status: {
                 name: 'Execution status',

@@ -61,13 +61,31 @@ test('Verschachtelter Trigger bleibt erhalten', () => {
 test('Whitespace und führende Slashes werden normalisiert', () => {
     assert.equal(h.normalizeTrigger('  //netflix  '), '/netflix');
 });
-test('Leere, fremde URL- und Query-Trigger werden abgewiesen', () => {
-    for (const trigger of ['', null, '/', 'http://evil.invalid', 'test?token=secret', 'test#fragment']) {
+test('Leere und fremde URL-Trigger werden abgewiesen', () => {
+    for (const trigger of ['', null, '/', 'http://evil.invalid', 'test#fragment', '?text=Hallo']) {
         assert.throws(() => h.normalizeTrigger(trigger));
     }
 });
+test('Trigger mit Parametern werden beibehalten', () => {
+    assert.equal(h.normalizeTrigger('/text_einfuegen?text=Hallo'), '/text_einfuegen?text=Hallo');
+    assert.equal(h.normalizeTrigger('text_einfuegen?text=Hallo Welt&mode=1'), '/text_einfuegen?text=Hallo Welt&mode=1');
+    assert.equal(h.normalizeTrigger('  //media/pause?info=Grüße  '), '/media/pause?info=Grüße');
+});
+test('Ungültige Trigger-Parameter werden abgewiesen', () => {
+    for (const trigger of ['/text?', '/text?text=a#b', '/text?text=a\nb']) {
+        assert.throws(() => h.normalizeTrigger(trigger));
+    }
+});
+test('Parameter werden in der Anfrage-URL kodiert', () => {
+    const url = h.applyTriggerToUrl(new URL('http://pc:8085/'), '/text_einfuegen?text=Hallo Welt&mode=1');
+    assert.equal(url.pathname, '/text_einfuegen');
+    assert.equal(url.toString(), 'http://pc:8085/text_einfuegen?text=Hallo%20Welt&mode=1');
+    const plain = h.applyTriggerToUrl(new URL('http://pc:8085/old?x=1'), '/ping');
+    assert.equal(plain.toString(), 'http://pc:8085/ping');
+});
 test('/ping ist für die Verbindungsprüfung reserviert', () => {
     assert.throws(() => h.normalizeTrigger('/ping'), /reserved/);
+    assert.throws(() => h.normalizeTrigger('/ping?x=1'), /reserved/);
 });
 test('Nativer Pong bestätigt die Verbindung', () => {
     assert.equal(h.isWinCtrlPing({ code: 200, data: { response: 'pong' } }), true);
@@ -118,6 +136,7 @@ test('HTTP-Fehler wird nicht durch JSON-status=2 zum Erfolg', () => {
 });
 test('/screenshot/last ist für den Screenshot-Abruf reserviert', () => {
     assert.throws(() => h.normalizeTrigger('screenshot/last'), /reserved/);
+    assert.throws(() => h.normalizeTrigger('/screenshot/last?x=1'), /reserved/);
     assert.equal(h.normalizeTrigger('screenshot'), '/screenshot');
 });
 test('Erkennungsantwort wird geprüft und gelesen', () => {

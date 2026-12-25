@@ -115,7 +115,7 @@ device name, in lower case letters with underscores instead of spaces.
 | Data point | Type | Writable | Meaning |
 | --- | --- | --- | --- |
 | info.connection | boolean | no | true while at least one configured PC answers the connection check |
-| office.command | string | yes | Action trigger to execute, e.g. netflix or /media/pause |
+| office.command | string | yes | Action trigger to execute, e.g. netflix, /media/pause or /text_einfuegen?text=Hallo%20Welt |
 | office.status | number | no | 0 = failed, 1 = request running, 2 = success |
 | office.response | string | no | Action return value on success, otherwise a diagnostic message |
 | office.httpStatus | number | no | HTTP response code; 0 if no response code was recorded |
@@ -148,6 +148,30 @@ remains empty and is not replaced with OK.
 Use the Windows companion's return-value block to provide a result from its Blockly plan.
 Writing a command is an execution request; the acknowledged command value is not proof
 that the action succeeded. Inspect status, response and lastError.
+
+### Pass parameters
+
+Append parameters as a query string to the trigger:
+
+```javascript
+setState('winctrl.0.office.command', '/text_einfuegen?text=Hallo%20Welt', false);
+```
+
+In the Windows action, read each value with the companion's "Parameter" block and the
+same name, for example `text`. The companion parses the query string; see its README
+for details. The normalized trigger with the parameters is stored in `lastCommand`.
+
+The path part follows the same rules as before: letters, digits, `/`, `-` and `_`.
+`/ping` and `/screenshot/last` remain reserved, also with parameters.
+
+The adapter sends the query string to the companion. Spaces and non-ASCII letters
+work as written in the middle of a value. Encode values with `encodeURIComponent`
+when they contain `&`, `#`, `%` or spaces at the start or end:
+
+```javascript
+const text = 'Hallo & Grüße';
+setState('winctrl.0.office.command', `/text_einfuegen?text=${encodeURIComponent(text)}`, false);
+```
 
 ## Screenshots
 
