@@ -9,12 +9,57 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Apply patch
+      - name: Prepare release 0.2.4
         run: |
-          curl -fsS https://paste.rs/c5pOJ -o /tmp/fix.patch
-          git apply /tmp/fix.patch
+          cat > /tmp/prep.js <<'NODE'
+          const fs = require('fs');
+          const read = f => fs.readFileSync(f, 'utf8');
+          const writeJson = (f, data) => fs.writeFileSync(f, JSON.stringify(data, null, 2) + '\n');
+
+          const pkg = JSON.parse(read('package.json'));
+          pkg.version = '0.2.4';
+          writeJson('package.json', pkg);
+
+          const lock = JSON.parse(read('package-lock.json'));
+          lock.version = '0.2.4';
+          lock.packages[''].version = '0.2.4';
+          writeJson('package-lock.json', lock);
+
+          const io = JSON.parse(read('io-package.json'));
+          io.common.version = '0.2.4';
+          const news = {
+            '0.2.4': {
+              en: "PC search now uses the adapter's own timers. Documentation for PC search with Docker and Windows Firewall is corrected.",
+              de: 'Die PC-Suche nutzt jetzt die Timer des Adapters. Die Dokumentation zur PC-Suche mit Docker und Windows-Firewall ist korrigiert.',
+              ru: 'Поиск ПК теперь использует собственные таймеры адаптера. Документация по поиску ПК с Docker и брандмауэром Windows исправлена.',
+              pt: 'A pesquisa de PCs usa agora os temporizadores do próprio adaptador. A documentação sobre a pesquisa de PCs com Docker e a firewall do Windows foi corrigida.',
+              nl: 'De pc-zoekopdracht gebruikt nu de eigen timers van de adapter. De documentatie voor pc-zoeken met Docker en de Windows-firewall is gecorrigeerd.',
+              fr: "La recherche de PC utilise désormais les propres minuteurs de l'adaptateur. La documentation pour la recherche de PC avec Docker et le pare-feu Windows est corrigée.",
+              it: "La ricerca dei PC ora usa i timer dell'adattatore. La documentazione per la ricerca dei PC con Docker e il firewall di Windows è corretta.",
+              es: 'La búsqueda de PC ahora usa los temporizadores del adaptador. Se ha corregido la documentación sobre la búsqueda de PC con Docker y el firewall de Windows.',
+              pl: 'Wyszukiwanie komputerów używa teraz własnych timerów adaptera. Poprawiono dokumentację wyszukiwania komputerów z Docker i zaporą Windows.',
+              uk: 'Пошук ПК тепер використовує власні таймери адаптера. Виправлено документацію про пошук ПК з Docker і брандмауером Windows.',
+              'zh-cn': '电脑搜索现在使用适配器自身的定时器。已修正有关使用 Docker 和 Windows 防火墙进行电脑搜索的文档。',
+            },
+          };
+          for (const [v, n] of Object.entries(io.common.news)) {
+            if (v !== '0.2.4' && Object.keys(news).length < 7) {
+              news[v] = n;
+            }
+          }
+          io.common.news = news;
+          writeJson('io-package.json', io);
+
+          let readme = read('README.md');
+          readme = readme.replace('The current release is 0.2.3.', 'The current release is 0.2.4.');
+          const entry = "### 0.2.4\n\n- (ZockerFloh7) PC search now uses the adapter's own timers. Documentation for PC search with Docker and Windows Firewall is corrected.\n\n";
+          readme = readme.replace('## Changelog\n### 0.2.3', '## Changelog\n' + entry + '### 0.2.3');
+          fs.writeFileSync('README.md', readme);
+          NODE
+          node /tmp/prep.js
           git config user.name "ZockerFloh7"
           git config user.email "florian.hoeflmeir@web.de"
+          git diff --stat
           git add README.md io-package.json package-lock.json package.json
           git commit -m "Release 0.2.4"
           git push origin main
