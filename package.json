@@ -55,7 +55,7 @@
     "lint": "eslint main.js lib",
     "check:syntax": "node --check main.js",
     "release": "release-script",
-    "test:unit": "node --test main.test.js",
+    "test:unit": "node --test main.test.js main.flow.test.js",
     "test": "npm run test:unit && npm run test:package",
     "test:package": "mocha test/package.js --exit",
     "test:integration": "mocha test/integration.js --exit",
