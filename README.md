@@ -82,8 +82,9 @@ host networking or UDP port mapping is needed.
 The search needs:
 
 - WinCtrl Companion 0.1.2 or newer (UDP discovery, command server bound to 0.0.0.0),
-- inbound UDP port 8085 allowed in Windows Firewall on the PC (the installer rule covers
-  private and domain networks; set the network to Private or allow UDP 8085 for Public),
+- inbound UDP port 8085 allowed in Windows Firewall on the PC (the installer rule in
+  WinCtrl Companion 0.1.3 or newer covers all network profiles; older installers cover
+  private and domain networks only),
 - for the scan: the LAN network entered in the search dialog (one /24 or a smaller range;
   up to 1024 addresses per search).
 
@@ -243,7 +244,7 @@ still leave it true when an authenticated WinCtrl response was received.
 | Symptom | Check |
 | --- | --- |
 | No PC in the device list | Add one in the device manager tab ("Devices"). |
-| Search finds no PC | Check that the command server uses 0.0.0.0, the PC is in the same network, Windows Firewall allows UDP port 8085, and Docker uses host networking. |
+| Search finds no PC | Check that the command server uses 0.0.0.0, the PC is in the same network, Windows Firewall allows UDP port 8085, and you entered the right network. With bridge networking in Docker, enter your LAN network; broadcast does not work across Docker NAT. |
 | HTTP 401 or 403 | Check both the token and the Windows companion's IP whitelist. The current adapter uses a generic authentication message for these response codes. |
 | Unknown or disabled action | Check the trigger spelling and whether the Windows action is enabled. |
 | HTTP 409 | Another Windows action is running; the new action was not started. |
