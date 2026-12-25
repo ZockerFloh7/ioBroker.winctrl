@@ -70,10 +70,14 @@ settings. Open the devices tab, expand the winctrl instance and press **Add PC**
 
 Press **Search PCs** in the devices tab instead of **Add PC**. The adapter first asks
 for a network. Enter your LAN network, for example `192.168.2` or `192.168.2.0/24`.
-The adapter then sends a UDP probe on port 8085 directly to each address in that network
-and lists every WinCtrl companion that answers. Pick a PC from the list, enter its
-token and optionally a name. Leave the name field empty to use the PC name from the
-answer. Address and port come from the answer. The last network is remembered.
+The adapter then sends a UDP probe directly to each address in that network and lists
+every WinCtrl companion that answers. The search dialog also has a **Search port
+(UDP)** field. It defaults to 8085 and is remembered with the network. Use a different
+port only when the search answers on another UDP port, for example through a Docker
+port mapping. The companion always listens on UDP port 8085 inside Windows.
+Pick a PC from the list, enter its token and optionally a name. Leave the name field
+empty to use the PC name from the answer. Address and port come from the answer. The
+last network and search port are remembered.
 
 Leave the network field empty to use a broadcast search instead. Broadcast only works
 when the ioBroker host is in the same network segment. With bridge networking in Docker,
@@ -269,7 +273,7 @@ still leave it true when an authenticated WinCtrl response was received.
 | Symptom | Check |
 | --- | --- |
 | No PC in the device list | Add one in the device manager tab ("Devices"). |
-| Search finds no PC | Check that the command server uses 0.0.0.0, the PC is in the same network, Windows Firewall allows UDP port 8085, and you entered the right network. With bridge networking in Docker, enter your LAN network; broadcast does not work across Docker NAT. |
+| Search finds no PC | Check that the command server uses 0.0.0.0, the PC is in the same network, Windows Firewall allows UDP port 8085, and you entered the right network and search port. With bridge networking in Docker, enter your LAN network; broadcast does not work across Docker NAT. |
 | HTTP 401 or 403 | Check both the token and the Windows companion's IP whitelist. The current adapter uses a generic authentication message for these response codes. |
 | Unknown or disabled action | Check the trigger spelling and whether the Windows action is enabled. |
 | HTTP 409 | Another Windows action is running; the new action was not started. |

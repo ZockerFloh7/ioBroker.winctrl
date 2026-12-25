@@ -192,6 +192,14 @@ test('Suchformular fragt nach dem Netzwerk', () => {
     assert.ok(schema.items.network.help.de.includes('Docker'));
 });
 
+test('Suchformular fragt nach dem Suchport mit Standard 8085', () => {
+    const schema = h.discoveryNetworkSchema();
+    assert.equal(schema.items.port.type, 'number');
+    assert.equal(schema.items.port.min, 1);
+    assert.equal(schema.items.port.max, 65535);
+    assert.ok(schema.items.port.help.de.includes('8085'));
+});
+
 test('Formular für gefundene PCs enthält Auswahl und Token', () => {
     const schema = h.discoveryFormSchema([
         { name: 'Buero', host: '192.168.2.20', port: 8085 },

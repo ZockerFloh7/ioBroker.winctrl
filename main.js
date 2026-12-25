@@ -3,7 +3,7 @@
 const utils = require('@iobroker/adapter-core');
 const { DeviceRunner } = require('./lib/runner');
 const { WinctrlDeviceManagement } = require('./lib/device-manager');
-const { discoverPcs, parseNetworkTargets } = require('./lib/discovery');
+const { DISCOVERY_PORT, discoverPcs, parseNetworkTargets } = require('./lib/discovery');
 const {
     makeBaseUrl,
     uniqueDeviceId,
@@ -60,6 +60,18 @@ class Winctrl extends utils.Adapter {
                 read: true,
                 write: false,
                 def: '',
+            },
+            native: {},
+        });
+        await this.setObjectNotExistsAsync('info.discoveryPort', {
+            type: 'state',
+            common: {
+                name: 'UDP port used for the last PC search',
+                type: 'number',
+                role: 'value',
+                read: true,
+                write: false,
+                def: DISCOVERY_PORT,
             },
             native: {},
         });
@@ -372,14 +384,39 @@ Winctrl.prototype.discoverDevices = async function discoverDevices(context) {
     } catch (error) {
         this.log.debug(`Discovery network could not be read: ${error.message}`);
     }
+    let savedPort = DISCOVERY_PORT;
+    try {
+        const state = await this.getStateAsync('info.discoveryPort');
+        const port = Number(state && state.val);
+        if (Number.isInteger(port) && port >= 1 && port <= 65535) {
+            savedPort = port;
+        }
+    } catch (error) {
+        this.log.debug(`Discovery port could not be read: ${error.message}`);
+    }
     const input = await context.showForm(discoveryNetworkSchema(), {
-        data: { network: savedNetwork },
+        data: { network: savedNetwork, port: savedPort },
         title: { en: 'Search PCs in the network', de: 'PCs im Netzwerk suchen' },
         // A new search must work with an unchanged network, so keep OK enabled.
         ignoreApplyDisabled: true,
     });
     if (!input) {
         return { refresh: 'devices' };
+    }
+    const port = Number(input.port);
+    if (!Number.isInteger(port) || port < 1 || port > 65535) {
+        await context.showMessage({
+            en: 'Enter a search port between 1 and 65535.',
+            de: 'Bitte einen Suchport zwischen 1 und 65535 eingeben.',
+        });
+        return { refresh: 'devices' };
+    }
+    if (port !== savedPort) {
+        try {
+            await this.setStateAsync('info.discoveryPort', { val: port, ack: true });
+        } catch (error) {
+            this.log.debug(`Discovery port could not be saved: ${error.message}`);
+        }
     }
     const networkText = String(input.network || '').trim();
     let hosts = [];
@@ -400,6 +437,7 @@ Winctrl.prototype.discoverDevices = async function discoverDevices(context) {
     try {
         found = await discoverPcs({
             ...(hosts.length ? { hosts } : {}),
+            port,
             setInterval: this.setInterval.bind(this),
             clearInterval: this.clearInterval.bind(this),
             setTimeout: this.setTimeout.bind(this),
@@ -411,8 +449,8 @@ Winctrl.prototype.discoverDevices = async function discoverDevices(context) {
     }
     if (!found.length) {
         await context.showMessage({
-            en: 'No WinCtrl PC found. Check that the command server uses 0.0.0.0, Windows Firewall allows inbound UDP port 8085, and the network address is correct. In Docker with bridge networking, enter your LAN network, for example 192.168.2.',
-            de: 'Kein WinCtrl-PC gefunden. Prüfe, ob der Kommandoserver auf 0.0.0.0 eingestellt ist, die Windows-Firewall eingehend UDP-Port 8085 erlaubt und die Netzwerkangabe stimmt. In Docker mit Bridge-Netzwerk das LAN-Netz angeben, zum Beispiel 192.168.2.',
+            en: 'No WinCtrl PC found. Check that the command server uses 0.0.0.0, Windows Firewall allows inbound UDP port 8085 (or the search port you entered), and the network address is correct. In Docker with bridge networking, enter your LAN network, for example 192.168.2.',
+            de: 'Kein WinCtrl-PC gefunden. Prüfe, ob der Kommandoserver auf 0.0.0.0 eingestellt ist, die Windows-Firewall eingehend UDP-Port 8085 (oder deinen eingegebenen Suchport) erlaubt und die Netzwerkangabe stimmt. In Docker mit Bridge-Netzwerk das LAN-Netz angeben, zum Beispiel 192.168.2.',
         });
         return { refresh: 'devices' };
     }
