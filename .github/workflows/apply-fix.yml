@@ -1,0 +1,20 @@
+name: Apply fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          curl -fsS https://paste.rs/F0jnS -o /tmp/fix.patch
+          git apply /tmp/fix.patch
+          git config user.name "ZockerFloh7"
+          git config user.email "florian.hoeflmeir@web.de"
+          git add README.md
+          git commit -m "README: update Docker and firewall notes for PC search"
+          git push origin main
