@@ -428,7 +428,7 @@ Winctrl.prototype.discoverDevices = async function discoverDevices(context) {
         return { refresh: 'devices' };
     }
     const data = await context.showForm(discoveryFormSchema(choices), {
-        data: { device: `${choices[0].host}:${choices[0].port}`, token: '' },
+        data: { name: '', device: `${choices[0].host}:${choices[0].port}`, token: '' },
         title: { en: 'Add PC from network search', de: 'PC aus der Netzwerksuche hinzufügen' },
     });
     if (!data) {
@@ -444,12 +444,13 @@ Winctrl.prototype.discoverDevices = async function discoverDevices(context) {
         await context.showMessage('Enter the token configured in the companion.');
         return { refresh: 'devices' };
     }
+    const name = String(data.name || '').trim() || chosen.name;
     const device = normalizeDevice({
         id: uniqueDeviceId(
-            chosen.name,
+            name,
             list.map(item => item.id),
         ),
-        name: chosen.name,
+        name,
         host: chosen.host,
         port: chosen.port,
         token,

@@ -197,6 +197,7 @@ test('Formular für gefundene PCs enthält Auswahl und Token', () => {
         { name: 'Buero', host: '192.168.2.20', port: 8085 },
         { name: 'Wohnzimmer', host: '192.168.2.21', port: 8086 },
     ]);
+    assert.equal(schema.items.name.type, 'text');
     const options = schema.items.device.options;
     assert.equal(options.length, 2);
     assert.equal(options[0].value, '192.168.2.20:8085');

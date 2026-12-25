@@ -71,8 +71,9 @@ settings. Open the devices tab, expand the winctrl instance and press **Add PC**
 Press **Search PCs** in the devices tab instead of **Add PC**. The adapter first asks
 for a network. Enter your LAN network, for example `192.168.2` or `192.168.2.0/24`.
 The adapter then sends a UDP probe on port 8085 directly to each address in that network
-and lists every WinCtrl companion that answers. Pick a PC from the list and enter its
-token. Name, address and port come from the answer. The last network is remembered.
+and lists every WinCtrl companion that answers. Pick a PC from the list, enter its
+token and optionally a name. Leave the name field empty to use the PC name from the
+answer. Address and port come from the answer. The last network is remembered.
 
 Leave the network field empty to use a broadcast search instead. Broadcast only works
 when the ioBroker host is in the same network segment. With bridge networking in Docker,
