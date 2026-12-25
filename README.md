@@ -12,7 +12,7 @@ port, token and data points.
 
 ## Project status
 
-The current release is 0.2.1. The matching Windows companion is listed on the
+The current release is 0.2.3. The matching Windows companion is listed on the
 [companion releases page](https://github.com/ZockerFloh7/winctrl-companion/releases).
 
 ## Requirements
@@ -260,6 +260,18 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for contributor information.
 See the repository's issue tracker for bug reports. Never include tokens in reports.
 
 ## Changelog
+### 0.2.3
+
+- (ZockerFloh7) PC search can be started again without changing the remembered network.
+
+### 0.2.2
+
+- (ZockerFloh7) Instance connection state: `info.connection` is now true while at least one configured PC answers.
+
+### 0.2.1
+
+- (ZockerFloh7) PC search without broadcast: enter a network (for example 192.168.2) in the search dialog. The adapter then queries each address directly over UDP. This also works when ioBroker runs in Docker with bridge networking. The last network is remembered.
+
 ### 0.2.0
 
 - (ZockerFloh7) Search PCs in the local network: the device manager sends a UDP probe on port 8085, lists every WinCtrl companion that answers and adds the selected PC. The token is still entered by hand. Requires WinCtrl Companion 0.1.2 or newer, a command server on 0.0.0.0 and inbound UDP port 8085 in Windows Firewall.

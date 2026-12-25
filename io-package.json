@@ -5,19 +5,55 @@
     "news": {
       "0.2.3": {
         "en": "PC search can be started again without changing the remembered network.",
-        "de": "Die PC-Suche laesst sich erneut starten, ohne das gemerkte Netzwerk zu aendern."
+        "de": "Die PC-Suche laesst sich erneut starten, ohne das gemerkte Netzwerk zu aendern.",
+        "ru": "Поиск ПК можно снова запустить, не изменяя запомненную сеть.",
+        "pt": "A pesquisa de PCs pode ser iniciada novamente sem alterar a rede memorizada.",
+        "nl": "De pc-zoekopdracht kan opnieuw worden gestart zonder het onthouden netwerk te wijzigen.",
+        "fr": "La recherche de PC peut être relancée sans modifier le réseau mémorisé.",
+        "it": "La ricerca dei PC può essere riavviata senza modificare la rete memorizzata.",
+        "es": "La búsqueda de PC se puede iniciar de nuevo sin cambiar la red recordada.",
+        "pl": "Wyszukiwanie komputerów można uruchomić ponownie bez zmiany zapamiętanej sieci.",
+        "uk": "Пошук ПК можна знову запустити, не змінюючи збережену мережу.",
+        "zh-cn": "无需更改已记住的网络即可重新开始搜索电脑。"
       },
       "0.2.2": {
         "en": "Instance connection state: info.connection is now true while at least one configured PC answers.",
-        "de": "Verbindungsstatus der Instanz: info.connection ist jetzt true, solange mindestens ein eingerichteter PC antwortet."
+        "de": "Verbindungsstatus der Instanz: info.connection ist jetzt true, solange mindestens ein eingerichteter PC antwortet.",
+        "ru": "Состояние подключения инстанции: info.connection теперь true, пока отвечает хотя бы один настроенный ПК.",
+        "pt": "Estado de ligação da instância: info.connection está agora true enquanto pelo menos um PC configurado responder.",
+        "nl": "Verbindingsstatus van de instantie: info.connection is nu true zolang ten minste één geconfigureerde pc antwoordt.",
+        "fr": "État de connexion de l'instance : info.connection est désormais vrai tant qu'au moins un PC configuré répond.",
+        "it": "Stato di connessione dell'istanza: info.connection è ora true finché almeno un PC configurato risponde.",
+        "es": "Estado de conexión de la instancia: info.connection ahora es true mientras al menos un PC configurado responda.",
+        "pl": "Stan połączenia instancji: info.connection jest teraz true, dopóki odpowiada co najmniej jeden skonfigurowany komputer.",
+        "uk": "Стан підключення інстанції: info.connection тепер true, доки відповідає хоча б один налаштований ПК.",
+        "zh-cn": "实例连接状态：只要至少一台已配置的电脑应答，info.connection 现在为 true。"
       },
       "0.2.1": {
         "en": "PC search without broadcast: enter a network (for example 192.168.2) in the search dialog. The adapter then queries each address directly over UDP. This also works when ioBroker runs in Docker with bridge networking. The last network is remembered.",
-        "de": "PC-Suche ohne Rundruf: Im Suchdialog ein Netzwerk angeben (zum Beispiel 192.168.2). Der Adapter fragt dann jede Adresse direkt per UDP ab. Das funktioniert auch, wenn ioBroker in Docker mit Bridge-Netzwerk laeuft. Das letzte Netzwerk wird gemerkt."
+        "de": "PC-Suche ohne Rundruf: Im Suchdialog ein Netzwerk angeben (zum Beispiel 192.168.2). Der Adapter fragt dann jede Adresse direkt per UDP ab. Das funktioniert auch, wenn ioBroker in Docker mit Bridge-Netzwerk laeuft. Das letzte Netzwerk wird gemerkt.",
+        "ru": "Поиск ПК без широковещательной рассылки: укажите сеть (например, 192.168.2) в диалоге поиска. Адаптер затем опрашивает каждый адрес напрямую по UDP. Это работает и тогда, когда ioBroker работает в Docker с мостовой сетью. Последняя сеть запоминается.",
+        "pt": "Pesquisa de PCs sem difusão: introduza uma rede (por exemplo 192.168.2) na caixa de pesquisa. O adaptador consulta então cada endereço diretamente por UDP. Isto também funciona quando o ioBroker é executado em Docker com rede bridge. A última rede é memorizada.",
+        "nl": "Pc-zoekopdracht zonder broadcast: voer een netwerk in (bijvoorbeeld 192.168.2) in het zoekvenster. De adapter vraagt dan elk adres rechtstreeks via UDP op. Dit werkt ook als ioBroker in Docker met bridgenetwerk draait. Het laatste netwerk wordt onthouden.",
+        "fr": "Recherche de PC sans diffusion : saisissez un réseau (par exemple 192.168.2) dans la boîte de dialogue de recherche. L'adaptateur interroge alors chaque adresse directement via UDP. Cela fonctionne aussi lorsque ioBroker tourne dans Docker avec un réseau bridge. Le dernier réseau est mémorisé.",
+        "it": "Ricerca dei PC senza broadcast: inserire una rete (ad esempio 192.168.2) nella finestra di ricerca. L'adattatore interroga quindi ogni indirizzo direttamente via UDP. Funziona anche quando ioBroker gira in Docker con rete bridge. L'ultima rete viene memorizzata.",
+        "es": "Búsqueda de PC sin difusión: introduzca una red (por ejemplo 192.168.2) en el diálogo de búsqueda. El adaptador consulta entonces cada dirección directamente por UDP. También funciona cuando ioBroker se ejecuta en Docker con red bridge. La última red se recuerda.",
+        "pl": "Wyszukiwanie komputerów bez rozgłaszania: wprowadź sieć (na przykład 192.168.2) w oknie wyszukiwania. Adapter odpytuje wtedy każdy adres bezpośrednio przez UDP. Działa to również, gdy ioBroker działa w Dockerze z siecią typu bridge. Ostatnia sieć jest zapamiętywana.",
+        "uk": "Пошук ПК без широкомовної розсилки: вкажіть мережу (наприклад, 192.168.2) у діалозі пошуку. Потім адаптер опитує кожну адресу безпосередньо через UDP. Це також працює, коли ioBroker працює в Docker з мостовою мережею. Остання мережа запам'ятовується.",
+        "zh-cn": "无需广播的电脑搜索：在搜索对话框中输入网络（例如 192.168.2）。随后适配器通过 UDP 直接查询每个地址。当 ioBroker 在 Docker 中使用桥接网络运行时，这也同样有效。上次使用的网络会被记住。"
       },
       "0.2.0": {
         "en": "Search PCs in the local network: the device manager finds WinCtrl companions via UDP and adds the selected PC. Requires WinCtrl Companion 0.1.2 or newer, a command server on 0.0.0.0 and inbound UDP port 8085 in Windows Firewall.",
-        "de": "PCs im lokalen Netzwerk suchen: Der Konfigurationsmanager findet WinCtrl Companions per UDP und legt den gewählten PC an. Benoetigt WinCtrl Companion 0.1.2 oder neuer, einen Kommandoserver auf 0.0.0.0 und eingehend UDP-Port 8085 in der Windows-Firewall."
+        "de": "PCs im lokalen Netzwerk suchen: Der Konfigurationsmanager findet WinCtrl Companions per UDP und legt den gewählten PC an. Benoetigt WinCtrl Companion 0.1.2 oder neuer, einen Kommandoserver auf 0.0.0.0 und eingehend UDP-Port 8085 in der Windows-Firewall.",
+        "ru": "Поиск ПК в локальной сети: менеджер устройств находит WinCtrl Companion через UDP и добавляет выбранный ПК. Требуется WinCtrl Companion 0.1.2 или новее, сервер команд на 0.0.0.0 и входящий UDP-порт 8085 в брандмауэре Windows.",
+        "pt": "Pesquisar PCs na rede local: o gestor de dispositivos encontra WinCtrl Companions via UDP e adiciona o PC selecionado. Requer WinCtrl Companion 0.1.2 ou mais recente, um servidor de comandos em 0.0.0.0 e a porta UDP 8085 de entrada na firewall do Windows.",
+        "nl": "Pc's zoeken in het lokale netwerk: het apparaatbeheer vindt WinCtrl-companions via UDP en voegt de gekozen pc toe. Vereist WinCtrl Companion 0.1.2 of nieuwer, een commandoserver op 0.0.0.0 en inkomende UDP-poort 8085 in de Windows-firewall.",
+        "fr": "Rechercher des PC sur le réseau local : le gestionnaire d'appareils trouve les WinCtrl Companions via UDP et ajoute le PC sélectionné. Nécessite WinCtrl Companion 0.1.2 ou plus récent, un serveur de commandes sur 0.0.0.0 et le port UDP 8085 entrant dans le pare-feu Windows.",
+        "it": "Cerca di PC nella rete locale: il gestore dispositivi trova i WinCtrl Companion via UDP e aggiunge il PC selezionato. Richiede WinCtrl Companion 0.1.2 o successivo, un server dei comandi su 0.0.0.0 e la porta UDP 8085 in ingresso nel firewall di Windows.",
+        "es": "Buscar PCs en la red local: el gestor de dispositivos encuentra WinCtrl Companions por UDP y añade el PC seleccionado. Requiere WinCtrl Companion 0.1.2 o posterior, un servidor de comandos en 0.0.0.0 y el puerto UDP 8085 de entrada en el firewall de Windows.",
+        "pl": "Wyszukiwanie komputerów w sieci lokalnej: menedżer urządzeń znajduje WinCtrl Companion przez UDP i dodaje wybrany komputer. Wymaga WinCtrl Companion 0.1.2 lub nowszego, serwera komend na 0.0.0.0 oraz przychodzącego portu UDP 8085 w zaporze Windows.",
+        "uk": "Пошук ПК у локальній мережі: менеджер пристроїв знаходить WinCtrl Companion через UDP і додає вибраний ПК. Потрібен WinCtrl Companion 0.1.2 або новіший, сервер команд на 0.0.0.0 і вхідний UDP-порт 8085 у брандмауері Windows.",
+        "zh-cn": "在本地网络中搜索电脑：设备管理器通过 UDP 查找 WinCtrl Companion，并添加选中的电脑。需要 WinCtrl Companion 0.1.2 或更高版本、监听 0.0.0.0 的命令服务器，以及 Windows 防火墙中入站的 UDP 端口 8085。"
       },
       "0.1.0": {
         "en": "Multiple Windows PCs per instance: add, edit and remove PCs in the device manager. Each PC gets its own data points. The PC from the old instance settings is taken over automatically.",
@@ -57,45 +93,6 @@
         "pl": "Zrzuty ekranu: są automatycznie pobierane po akcji i zapisywane w magazynie plików ioBroker; wymagany jest WinCtrl Companion 0.0.4 lub nowszy. Port klienta Windows (native.port) nie jest już zgłaszany jako zajęty zasób.",
         "uk": "Скріншоти: автоматично завантажуються після дії та зберігаються у файловому сховищі ioBroker; потрібен WinCtrl Companion 0.0.4 або новіший. Порт клієнта Windows (native.port) більше не вказується як зайнятий ресурс.",
         "zh-cn": "截图：动作完成后自动获取并保存到 ioBroker 文件存储；需要 WinCtrl Companion 0.0.4 或更高版本。Windows 客户端端口（native.port）不再作为占用资源报告。"
-      },
-      "0.0.5": {
-        "en": "Translate state names, descriptions and log messages to English; move development notes to DEVELOPMENT.md",
-        "de": "Datenpunktnamen, Beschreibungen und Logmeldungen ins Englische übersetzt; Entwicklungshinweise nach DEVELOPMENT.md verschoben",
-        "ru": "Названия состояний, описания и сообщения журнала переведены на английский; заметки для разработчиков перенесены в DEVELOPMENT.md",
-        "pt": "Nomes de estados, descrições e mensagens de registo traduzidos para inglês; notas de desenvolvimento movidas para DEVELOPMENT.md",
-        "nl": "Statusnamen, beschrijvingen en logberichten naar het Engels vertaald; ontwikkelnotities verplaatst naar DEVELOPMENT.md",
-        "fr": "Noms des états, descriptions et messages de journal traduits en anglais ; notes de développement déplacées vers DEVELOPMENT.md",
-        "it": "Nomi degli stati, descrizioni e messaggi di log tradotti in inglese; note di sviluppo spostate verso DEVELOPMENT.md",
-        "es": "Nombres de estados, descripciones y mensajes de registro traducidos al inglés; notas de desarrollo movidas a DEVELOPMENT.md",
-        "pl": "Nazwy stanów, opisy i komunikaty dziennika przetłumaczono na angielski; uwagi programistyczne przeniesiono do DEVELOPMENT.md",
-        "uk": "Назви станів, описи та повідомлення журналу перекладено англійською; нотатки для розробників перенесено до DEVELOPMENT.md",
-        "zh-cn": "状态名称、描述和日志消息已翻译为英文；开发说明已移至 DEVELOPMENT.md"
-      },
-      "0.0.4": {
-        "en": "Prepare adapter for ioBroker latest repository and trusted publishing",
-        "de": "Adapter fuer ioBroker latest-Repository und Trusted Publishing vorbereitet",
-        "ru": "Подготовка адаптера к репозиторию ioBroker latest и trusted publishing",
-        "pt": "Preparacao do adaptador para o repositorio latest do ioBroker e trusted publishing",
-        "nl": "Adapter voorbereid voor ioBroker latest-repository en trusted publishing",
-        "fr": "Preparation de l'adaptateur pour le depot ioBroker latest et trusted publishing",
-        "it": "Preparazione dell'adattatore per il repository ioBroker latest e trusted publishing",
-        "es": "Preparacion del adaptador para el repositorio latest de ioBroker y trusted publishing",
-        "pl": "Przygotowanie adaptera do repozytorium ioBroker latest i trusted publishing",
-        "uk": "Підготовка адаптера до репозиторію ioBroker latest і trusted publishing",
-        "zh-cn": "为 ioBroker latest 仓库和可信发布准备适配器"
-      },
-      "0.0.3": {
-        "en": "Token, execution status, return values and connection monitoring",
-        "de": "Token, Ausführungsstatus, Rückgabewerte und Verbindungsprüfung",
-        "ru": "Токен, статус выполнения, возвращаемые значения и мониторинг подключения",
-        "pt": "Token, estado de execução, valores de retorno e monitorização da ligação",
-        "nl": "Token, uitvoeringsstatus, retourwaarden en verbindingsmonitoring",
-        "fr": "Jeton, état d''exécution, valeurs de retour et surveillance de la connexion",
-        "it": "Token, stato di esecuzione, valori restituiti e monitoraggio della connessione",
-        "es": "Token, estado de ejecución, valores devueltos y supervisión de la conexión",
-        "pl": "Token, status wykonywania, wartości zwracane i monitorowanie połączenia",
-        "uk": "Токен, статус виконання, значення, що повертаються, та моніторинг з''єднання",
-        "zh-cn": "令牌、执行状态、返回值和连接监控"
       }
     },
     "desc": {

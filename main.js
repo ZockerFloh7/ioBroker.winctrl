@@ -398,7 +398,13 @@ Winctrl.prototype.discoverDevices = async function discoverDevices(context) {
     }
     let found;
     try {
-        found = await discoverPcs(hosts.length ? { hosts } : {});
+        found = await discoverPcs({
+            ...(hosts.length ? { hosts } : {}),
+            setInterval: this.setInterval.bind(this),
+            clearInterval: this.clearInterval.bind(this),
+            setTimeout: this.setTimeout.bind(this),
+            clearTimeout: this.clearTimeout.bind(this),
+        });
     } catch (error) {
         await context.showMessage(`Search failed: ${error.message}`);
         return { refresh: 'devices' };
