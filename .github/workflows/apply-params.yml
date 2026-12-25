@@ -1,6 +1,5 @@
 name: Apply trigger parameters
-on:
-  workflow_dispatch:
+on: workflow_dispatch
 permissions:
   contents: write
 jobs:
@@ -55,13 +54,12 @@ jobs:
           echo '0VZZI4yEwbo21cFIxJWI/D/X1IiYHiAAAA==' >> /tmp/fix.b64
           base64 -d /tmp/fix.b64 | gunzip > /tmp/fix.patch
           git apply /tmp/fix.patch
-          sha256sum -c <<'HASHES'
-f7773891b1b59befdf7ce8849dd49d12c784e5d393bfa96f4c9c68ef9770607b  README.md
-e3946d9e53e7d4f1ad9cd2662af24d0652fcf7b33b0605ef149981c642277162  lib/helpers.js
-57cefbad299fac2c901ce75d66e68bf9a60d984d44a8a88fb8d3c6bdcf1f5d87  lib/runner.js
-4f7c2467956589de35dd67888591d90b064d434f788457e5a4a27096c97525b5  main.js
-719638de9d1f5a484068fe3f54ef5211e74892f2800f524dc03a69ae11a80ac8  main.test.js
-HASHES
+          printf '%s\n' \
+            'f7773891b1b59befdf7ce8849dd49d12c784e5d393bfa96f4c9c68ef9770607b  README.md' \
+            'e3946d9e53e7d4f1ad9cd2662af24d0652fcf7b33b0605ef149981c642277162  lib/helpers.js' \
+            '57cefbad299fac2c901ce75d66e68bf9a60d984d44a8a88fb8d3c6bdcf1f5d87  lib/runner.js' \
+            '4f7c2467956589de35dd67888591d90b064d434f788457e5a4a27096c97525b5  main.js' \
+            '719638de9d1f5a484068fe3f54ef5211e74892f2800f524dc03a69ae11a80ac8  main.test.js' | sha256sum -c
           git config user.name "ZockerFloh7"
           git config user.email "florian.hoeflmeir@web.de"
           git add README.md lib/helpers.js lib/runner.js main.js main.test.js
