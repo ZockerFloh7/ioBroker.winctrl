@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "winctrl",
-    "version": "0.2.4",
+    "version": "0.2.5",
     "news": {
+      "0.2.5": {
+        "en": "Command data point supports trigger parameters (for example /text_einfuegen?text=Hallo). PC search accepts a custom name and a custom UDP search port. Tests for the PC search flow and data point creation added.",
+        "de": "Der Datenpunkt command unterstuetzt Trigger-Parameter (zum Beispiel /text_einfuegen?text=Hallo). Die PC-Suche erlaubt einen eigenen Namen und einen eigenen UDP-Suchport. Tests fuer PC-Suche und Datenpunkt-Anlage ergaenzt.",
+        "ru": "Точка данных command поддерживает параметры триггера (например, /text_einfuegen?text=Hallo). Поиск ПК принимает собственное имя и собственный UDP-порт поиска. Добавлены тесты для поиска ПК и создания точек данных.",
+        "pt": "O ponto de dados command suporta parâmetros de acionamento (por exemplo /text_einfuegen?text=Hallo). A pesquisa de PCs aceita um nome próprio e uma porta UDP de pesquisa própria. Foram adicionados testes para a pesquisa de PCs e a criação de pontos de dados.",
+        "nl": "Het datapunt command ondersteunt triggerparameters (bijvoorbeeld /text_einfuegen?text=Hallo). De pc-zoekopdracht accepteert een eigen naam en een eigen UDP-zoekpoort. Tests voor pc-zoeken en het aanmaken van datapunten toegevoegd.",
+        "fr": "Le point de données command prend en charge les paramètres de déclencheur (par exemple /text_einfuegen?text=Hallo). La recherche de PC accepte un nom propre et un port UDP de recherche propre. Des tests pour la recherche de PC et la création de points de données ont été ajoutés.",
+        "it": "Il punto dati command supporta i parametri del trigger (ad esempio /text_einfuegen?text=Hallo). La ricerca dei PC accetta un nome proprio e una porta UDP di ricerca propria. Aggiunti test per la ricerca dei PC e la creazione di punti dati.",
+        "es": "El punto de datos command admite parámetros de disparo (por ejemplo /text_einfuegen?text=Hallo). La búsqueda de PC acepta un nombre propio y un puerto UDP de búsqueda propio. Se añadieron pruebas para la búsqueda de PC y la creación de puntos de datos.",
+        "pl": "Punkt danych command obsługuje parametry wyzwalacza (na przykład /text_einfuegen?text=Hallo). Wyszukiwanie komputerów przyjmuje własną nazwę i własny port UDP wyszukiwania. Dodano testy wyszukiwania komputerów i tworzenia punktów danych.",
+        "uk": "Точка даних command підтримує параметри тригера (наприклад, /text_einfuegen?text=Hallo). Пошук ПК приймає власне ім'я та власний UDP-порт пошуку. Додано тести для пошуку ПК і створення точок даних.",
+        "zh-cn": "数据点 command 支持触发参数（例如 /text_einfuegen?text=Hallo）。电脑搜索支持自定义名称和自定义 UDP 搜索端口。新增电脑搜索流程和数据点创建的测试。"
+      },
       "0.2.4": {
         "en": "PC search now uses the adapter's own timers. Documentation for PC search with Docker and Windows Firewall is corrected.",
         "de": "Die PC-Suche nutzt jetzt die Timer des Adapters. Die Dokumentation zur PC-Suche mit Docker und Windows-Firewall ist korrigiert.",
@@ -80,19 +93,6 @@
         "pl": "Wiele komputerów z Windows na instancję: dodawanie, edytowanie i usuwanie komputerów w menedżerze urządzeń. Każdy komputer ma własne punkty danych. Komputer ze starych ustawień jest przejmowany automatycznie.",
         "uk": "Кілька ПК Windows на інстанцію: додавання, зміна та видалення ПК у менеджері пристроїв. Кожен ПК має власні точки даних. ПК зі старих налаштувань переноситься автоматично.",
         "zh-cn": "每个实例可管理多台 Windows 电脑：在设备管理器中添加、编辑和删除电脑。每台电脑有各自的数据点。旧实例设置中的电脑会自动接管。"
-      },
-      "0.0.7": {
-        "en": "Compact mode is supported: the adapter can run inside the js-controller process and needs less memory.",
-        "de": "Compact Mode wird unterstützt: der Adapter kann im js-controller-Prozess laufen und braucht weniger Speicher.",
-        "ru": "Поддерживается компактный режим: адаптер может работать в процессе js-controller и требует меньше памяти.",
-        "pt": "Modo compacto suportado: o adaptador pode ser executado no processo js-controller e precisa de menos memória.",
-        "nl": "Compacte modus wordt ondersteund: de adapter kan in het js-controller-proces draaien en heeft minder geheugen nodig.",
-        "fr": "Le mode compact est pris en charge : l'adaptateur peut tourner dans le processus js-controller et consomme moins de mémoire.",
-        "it": "Modalità compatta supportata: l'adattatore può essere eseguito nel processo js-controller e richiede meno memoria.",
-        "es": "Se admite el modo compacto: el adaptador puede ejecutarse dentro del proceso js-controller y necesita menos memoria.",
-        "pl": "Obsługa trybu kompaktowego: adapter może działać w procesie js-controller i zużywa mniej pamięci.",
-        "uk": "Підтримується компактний режим: адаптер може працювати в процесі js-controller і потребує менше пам'яті.",
-        "zh-cn": "支持紧凑模式：适配器可以运行在 js-controller 进程中，占用更少内存."
       }
     },
     "desc": {
