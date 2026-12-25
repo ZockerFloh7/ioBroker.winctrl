@@ -21,6 +21,13 @@ assert.ok(h, 'main.js muss seine helpers exportieren.');
 const discovery = require('./lib/discovery');
 const dgram = require('node:dgram');
 
+const nodeTimers = {
+    setInterval: (callback, ms) => setInterval(callback, ms),
+    clearInterval: timer => clearInterval(timer),
+    setTimeout: (callback, ms) => setTimeout(callback, ms),
+    clearTimeout: timer => clearTimeout(timer),
+};
+
 function result(code, data) {
     // Normalize cross-context prototypes before structural comparison.
     return JSON.parse(JSON.stringify(h.interpretResponse({ code, data })));
@@ -195,6 +202,7 @@ test('Netzwerksuche findet einen antwortenden PC per UDP', async () => {
             port: server.address().port,
             hosts: ['127.0.0.1'],
             timeoutMs: 300,
+            ...nodeTimers,
         });
         assert.equal(found.length, 1);
         assert.equal(found[0].name, 'Test-PC');
@@ -223,6 +231,7 @@ test('Unicast-Suche über ein Netzwerk findet einen antwortenden PC', async () =
             port: server.address().port,
             hosts: discovery.parseNetworkTargets('127.0.0.0/30'),
             timeoutMs: 300,
+            ...nodeTimers,
         });
         assert.equal(found.length, 1);
         assert.equal(found[0].name, 'Netz-PC');
@@ -233,7 +242,7 @@ test('Unicast-Suche über ein Netzwerk findet einen antwortenden PC', async () =
 });
 
 test('Netzwerksuche ohne Antwort liefert eine leere Liste', async () => {
-    const found = await discovery.discoverPcs({ port: 1, hosts: ['127.0.0.1'], timeoutMs: 150 });
+    const found = await discovery.discoverPcs({ port: 1, hosts: ['127.0.0.1'], timeoutMs: 150, ...nodeTimers });
     assert.deepEqual(found, []);
 });
 
