@@ -12,7 +12,7 @@ port, token and data points.
 
 ## Project status
 
-The current release is 0.2.3. The matching Windows companion is listed on the
+The current release is 0.2.4. The matching Windows companion is listed on the
 [companion releases page](https://github.com/ZockerFloh7/winctrl-companion/releases).
 
 ## Requirements
@@ -261,6 +261,10 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for contributor information.
 See the repository's issue tracker for bug reports. Never include tokens in reports.
 
 ## Changelog
+### 0.2.4
+
+- (ZockerFloh7) PC search now uses the adapter's own timers. Documentation for PC search with Docker and Windows Firewall is corrected.
+
 ### 0.2.3
 
 - (ZockerFloh7) PC search can be started again without changing the remembered network.

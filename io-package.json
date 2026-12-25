@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "winctrl",
-    "version": "0.2.3",
+    "version": "0.2.4",
     "news": {
+      "0.2.4": {
+        "en": "PC search now uses the adapter's own timers. Documentation for PC search with Docker and Windows Firewall is corrected.",
+        "de": "Die PC-Suche nutzt jetzt die Timer des Adapters. Die Dokumentation zur PC-Suche mit Docker und Windows-Firewall ist korrigiert.",
+        "ru": "Поиск ПК теперь использует собственные таймеры адаптера. Документация по поиску ПК с Docker и брандмауэром Windows исправлена.",
+        "pt": "A pesquisa de PCs usa agora os temporizadores do próprio adaptador. A documentação sobre a pesquisa de PCs com Docker e a firewall do Windows foi corrigida.",
+        "nl": "De pc-zoekopdracht gebruikt nu de eigen timers van de adapter. De documentatie voor pc-zoeken met Docker en de Windows-firewall is gecorrigeerd.",
+        "fr": "La recherche de PC utilise désormais les propres minuteurs de l'adaptateur. La documentation pour la recherche de PC avec Docker et le pare-feu Windows est corrigée.",
+        "it": "La ricerca dei PC ora usa i timer dell'adattatore. La documentazione per la ricerca dei PC con Docker e il firewall di Windows è corretta.",
+        "es": "La búsqueda de PC ahora usa los temporizadores del adaptador. Se ha corregido la documentación sobre la búsqueda de PC con Docker y el firewall de Windows.",
+        "pl": "Wyszukiwanie komputerów używa teraz własnych timerów adaptera. Poprawiono dokumentację wyszukiwania komputerów z Docker i zaporą Windows.",
+        "uk": "Пошук ПК тепер використовує власні таймери адаптера. Виправлено документацію про пошук ПК з Docker і брандмауером Windows.",
+        "zh-cn": "电脑搜索现在使用适配器自身的定时器。已修正有关使用 Docker 和 Windows 防火墙进行电脑搜索的文档。"
+      },
       "0.2.3": {
         "en": "PC search can be started again without changing the remembered network.",
         "de": "Die PC-Suche laesst sich erneut starten, ohne das gemerkte Netzwerk zu aendern.",
@@ -80,19 +93,6 @@
         "pl": "Obsługa trybu kompaktowego: adapter może działać w procesie js-controller i zużywa mniej pamięci.",
         "uk": "Підтримується компактний режим: адаптер може працювати в процесі js-controller і потребує менше пам'яті.",
         "zh-cn": "支持紧凑模式：适配器可以运行在 js-controller 进程中，占用更少内存."
-      },
-      "0.0.6": {
-        "en": "Screenshots: fetched automatically after an action and stored in the ioBroker file storage; requires WinCtrl Companion 0.0.4 or newer. The port of the Windows client (native.port) is no longer reported as a used resource.",
-        "de": "Screenshots: werden nach einer Aktion automatisch abgeholt und im ioBroker-Dateispeicher gespeichert; dafür wird der WinCtrl Companion ab 0.0.4 benötigt. Der Port des Windows-Clients (native.port) wird nicht mehr als belegte Ressource gemeldet.",
-        "ru": "Скриншоты: автоматически загружаются после действия и сохраняются в файловом хранилище ioBroker; требуется WinCtrl Companion 0.0.4 или новее. Порт Windows-клиента (native.port) больше не указывается как используемый ресурс.",
-        "pt": "Capturas de ecrã: obtidas automaticamente após uma ação e guardadas no armazenamento de ficheiros do ioBroker; requer o WinCtrl Companion 0.0.4 ou mais recente. A porta do cliente Windows (native.port) já não é indicada como recurso ocupado.",
-        "nl": "Schermafbeeldingen: worden na een actie automatisch opgehaald en in de ioBroker-bestandsopslag bewaard; hiervoor is WinCtrl Companion 0.0.4 of nieuwer nodig. De poort van de Windows-client (native.port) wordt niet meer als gebruikte bron gemeld.",
-        "fr": "Captures d'écran : récupérées automatiquement après une action et enregistrées dans le stockage de fichiers ioBroker ; nécessite WinCtrl Companion 0.0.4 ou plus récent. Le port du client Windows (native.port) n'est plus déclaré comme ressource utilisée.",
-        "it": "Screenshot: recuperati automaticamente dopo un'azione e salvati nell'archivio file di ioBroker; è richiesto WinCtrl Companion 0.0.4 o successivo. La porta del client Windows (native.port) non è più indicata come risorsa occupata.",
-        "es": "Capturas de pantalla: se obtienen automáticamente tras una acción y se guardan en el almacenamiento de archivos de ioBroker; se requiere WinCtrl Companion 0.0.4 o posterior. El puerto del cliente Windows (native.port) ya no se indica como recurso ocupado.",
-        "pl": "Zrzuty ekranu: są automatycznie pobierane po akcji i zapisywane w magazynie plików ioBroker; wymagany jest WinCtrl Companion 0.0.4 lub nowszy. Port klienta Windows (native.port) nie jest już zgłaszany jako zajęty zasób.",
-        "uk": "Скріншоти: автоматично завантажуються після дії та зберігаються у файловому сховищі ioBroker; потрібен WinCtrl Companion 0.0.4 або новіший. Порт клієнта Windows (native.port) більше не вказується як зайнятий ресурс.",
-        "zh-cn": "截图：动作完成后自动获取并保存到 ioBroker 文件存储；需要 WinCtrl Companion 0.0.4 或更高版本。Windows 客户端端口（native.port）不再作为占用资源报告。"
       }
     },
     "desc": {
