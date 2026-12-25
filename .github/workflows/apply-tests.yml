@@ -1,0 +1,72 @@
+name: Apply flow tests
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          rm -f /tmp/fix.b64
+          echo 'H4sIAAAAAAACA+1b3XbbNhK+91Ngc3oqaS1RkhM7sXLSdeokbTZt4tOkzYXjk1AkKDGiQBUAbSeu3qaP0bu82M4ABAn+yZLtZJs9' >> /tmp/fix.b64
+          echo '6wsfCRwMBzPffDOgQD8MAtLrTUJJ3P7cDZkTRPGZI6mQzntBxtWxLUbPSBBGlMxjn5LhYLB3585WyHx6Tgb6z3FoMBjsBvtbvV6P' >> /tmp/fix.b64
+          echo '9H162mdJFG1tb2/Xajw4IL1Bd0C2h907dwbk4GBru5UISoTkoSdb97e2t7a9mAlJLgjOIUvygHD6exJy2m4xMGOEw63OfSPnCkG5' >> /tmp/fix.b64
+          echo 'rEjp4X6qt6MUBwnzZBgzuFsy/jn2k4i2mTunXULPFzGXokMutrYJ/GnVnIo4OqV+rtxJh9Q0VIrC5prnelN6bCadwKwLEvqjTE1X' >> /tmp/fix.b64
+          echo '+RJn2mNR7PoUpCRPckPIEnQvc2dE8UQofT4dJ5MROT7pkpAFsf505nKmP1HOY44flQKYHYEfyBN3Rh/67kJSXlggTzwZ83a8QKco' >> /tmp/fix.b64
+          echo '/cvMA/gnp6FwQDIIJ3AxFTMDf/wB4vdLwrg4sXA9CvKtsxDczSNn0CqLCelCFEEGAfazu2h3yhLx+D315EoRdOZKAZGMhcfDbHXH' >> /tmp/fix.b64
+          echo 'J2WJqcv8iHK99PJF8DmO56P4l/ofVincCazyOxUaRw07i0RM2+mlTrc4UUerPA9HV07ToS1Pw9GV01IclOep4caJxgMKd/ghZm16' >> /tmp/fix.b64
+          echo 'SpnsktRRVXQYDx4rQcR8OlLW5YoPzCOCypcY+4f4rR0C/BUUqno1QhyQV1IXxHH0GFl26lVPSqoLOjmVCWcF1ROluoM4RsZqtPeF' >> /tmp/fix.b64
+          echo 'QmJusEZm1eIUsZnJqdwlep/H8vF5KKRYeYMwIO1/FO4ydQVa3ynjcw1TUnPqrXoScxpO2N/QOJ9GlVA0EReaZOiKUy/hIjylFXOC' >> /tmp/fix.b64
+          echo 'mJO25tcZ/UDigBwDygpGwrhod04qU81NcN6DBw+A5hFH8A3RBfz9OpTT9rtvLkJ/6bzr1E6vOAQWSCVFlbYzSk6p+bokNIIKusrX' >> /tmp/fix.b64
+          echo 'qWqIyTpufgLEqp2c0bkuXc+x6FWAr3jY3ALWnE1a9r+5MNOW75oyQZP0mKrkTZG2cCXUKlZDCzalayIzsmX1gK+nDK6culHbc6No' >> /tmp/fix.b64
+          echo '7HqzLpmLOl5olC0r9SLq8kxUhvMSJ9ZdrzHsFVyIE7mOXbWitWYZyQaripdzDUqJ1RC1DsJ4zOMZ5X1X9ww9D0ihhSScNhGjQkex' >> /tmp/fix.b64
+          echo '7FhdG6du9CgUXnxK+Qe7KXP6UTju++aS6sgAMbBEl3vTX6hIImlqdD7+GAsW1njN0Poe+tIhOCSr6sUVlO/VNc6A9C4YmBY/I3nk' >> /tmp/fix.b64
+          echo 'iVEKy4xavrMdad1Zgy8Vs9MKacEyvoYEeXxmL6+akgUE5O4xMQOrCz6/ICzmczcKP9JH9DSE5mtZ9fyURguo01bj7IErJH2tm7Ti' >> /tmp/fix.b64
+          echo 'BNW3vxflthmaViiyyqJ2ti7bJ9DdTuQUdA3u2xeL0c3HS9FdFm42zyHWLvXlKS5hZmEN7Quie9MR1IO8T0ilNTOrZj4zo3Dpl4Qx' >> /tmp/fix.b64
+          echo 'pdQQoXJlEQAlXRoEWjJLqWxXoAKYzqhd3mEMTHEu21CI5tpH5R3I7wlNsJfGwmRJGfuzbYp2r2UoCgu1J8jH0pbPHs6NRRXY2qNB' >> /tmp/fix.b64
+          echo 'RVViGp9BWzA3qdEWsM2Zu1n57ZR8ZOlTVmgnXZDStDxAJcirNRso/Sv9KqZhIAEHI7tZM9lgW/qzXqQx1uqA6000Til2xTU3KMWV' >> /tmp/fix.b64
+          echo 'm5RUYcU9abt1dEjcRAByOHmZwGrJHPba0E5RRucEqyAj05B9TIJPf8EY0FLqUNuDhRxryCJIeLWJbD16/PLZqxdHvbuvdn97dnQH' >> /tmp/fix.b64
+          echo 'NE5jIeHCcH/HGe7dc+D/cADDuKkckXuDe7tw08XiN2ACiAEIDpyhc7tFlkVE5QlWyMKCjEyvGhAf5y4D+6g8i/kMblC4eSFa2SrI' >> /tmp/fix.b64
+          echo 'j+A4kNN5VLZ+hBPhqoSShBaDNyDrJXwwyk40TdUkhHvmhtlqHEPzmiRFO8N7Pl8/NYBmhi4e/55ACdeqsPZxGsCXKVig7RQti2L0' >> /tmp/fix.b64
+          echo 'NKqmVAmxS4aXSR4PThz0U1f5aR1pjLTokoT5NAgZ9WvnyA8LCn1taarV7nRJy1BSazMNaT9xuYI8xYw3Bg2Cmi6M1M4qqeMhGKEI' >> /tmp/fix.b64
+          echo 'xQklnesnDw4aCwZhTFuXzTb7A9+VrqOfArU2m6Rx0K3Fa0lRDqh/v3zx3Fm4XNC2VUzMhjTDVseB4HS6pJBV+DCpNV14kA1p6kDm' >> /tmp/fix.b64
+          echo 'rJf0Jnt08pRyp7LicplbDeOSNOIDd2fKUpyQNiuaI3+ilAOzIBsClcuPEtKekaPDnubHAn/eAEN+n1Ae9+q9tGM7aX/wd2RG0sCL' >> /tmp/fix.b64
+          echo 'Owiz/YFFi7KWD69PgNfG6xgj8NYG7UYxaVpfAVSP4sWCRtLgqliEx3QWz+dYiBlADvupZ5SxhE1uAF6N+Te86aJbjKRwT9NeX/wU' >> /tmp/fix.b64
+          echo 'igLESnuB9o3QBnq/U6aMm0a7tqq2CxiWu4Abgnu6oXT1Q/6NsF5bolFRYwHLk0rJQT3pWqT+dmeN+AxXxaecFT9Q2OnP8EH7cyo/' >> /tmp/fix.b64
+          echo 'nsFn7BbIJB3W+YHaCFxDFg7nBBv9JHI5OY35mEZ0Iq+eJdeAd+FZbks9Jc+28881ptQDCQiE7SG01Zvp31Ks7mx93UfgjVzx/mAw' >> /tmp/fix.b64
+          echo 'qNXYgHzcmtwA+da3Q8NGNJn+ZFDsT7qF/LN9pBGEq9ughR2suL/p8ID/q+T8HCi3BEFk4Sr8QMGChkDZMIRS4KwzCu2tvAGifvHk' >> /tmp/fix.b64
+          echo 'ydPDx9Wkum05pKYJ+Jz1Pzdh0L+dE+/+EMNSx4915Aj2f95O4Eb2NLimZjKs3dccW0tE1itE7NKuNePseupQDN6thOCKWhVppCpX' >> /tmp/fix.b64
+          echo 'rvTavVQcBCCR14n1Ub1WG/Urm3z6K5LhpJCcIfeJO55AMZgynZgMklQKO1/Xz9BrpFFtO3F3oGjsK3gGMFgHXvjTWQ6ELgncSNC1' >> /tmp/fix.b64
+          echo 'J9bhck0dhX3eYN2dfJkD5q6EWOeCmNA+bJH7Bk79FaCzikQN6PyQpg29gh+iT1n95bE3cxeJlKWG9rNS7ReHTkaU9WpqwgwxfsqA' >> /tmp/fix.b64
+          echo 't0LfeIrEnDw9Aj/4EAtRDfwTOo2wvHPyCslJxxyb0whKvgr5DLZsBB+qssk1W9H/sSem6z8sJeS/2g3cBERXMlM9EtXy+2EFcg/H' >> /tmp/fix.b64
+          echo 'Yw4UghsdQzV+6OJBn5RLFOTopk+frgGB0pbha6ldazf/mrHjKTj1FVgQgH/SBEc+fxzCcmkUJZDgjAAYyI9hFNAvs+XcpMv4Ahw/' >> /tmp/fix.b64
+          echo 'XOuh+I2lWWOlfoak+zpkh5JHPSDfCQ3wNwbWv36p/55yGkLjeBpzPCVGARRHh8Js/3RZpxw2h1JR/jiWX/GvZNd9YOdTMZPx4u1d' >> /tmp/fix.b64
+          echo 'uXs6W9zJm/4rLecqD/K+RCZsjO9Nq4HGpPCmMSMAbGw3fqD8059AOxAHWtePjunMZfj7GPYe9jOxYlf6/25kZTeyv/+Zntn+HRqM' >> /tmp/fix.b64
+          echo 'lwABD6xGhAQ8nhMJVQ4B1a+tgAG2urzY4W4Kn+ywDD0j6nO7JWJvBpU0cMOI+q3O11H7vmRFU5FC56U+GpGCy6rBegR3Y4uEzSRV' >> /tmp/fix.b64
+          echo 'vxcJVaCikGJ/whIO2xJ0qsBrc3IEPBKE5/WRXD8M5qRRtRJYp8qy33CswpH+WBDPsY7aV+pZJL9u0Yl1wDJLU3PipSnklImEp0bq' >> /tmp/fix.b64
+          echo 'M7nCOgRlL42eL+CqPnSV36m8EPyujsJXBoXHKdxtGstaeYQao/rwQfm6F8/n0GRUVQKiElEZhsRbgMm0cmEq5eJl/ZzIFVKlYu2V' >> /tmp/fix.b64
+          echo 'wyYDsjU5AQXIrhQAmK66joc5V12ntnUnTT08ni4zsS2dfHYEQKWNDyNBxkTTjBoYWwepYfsfB6ReWeEoZGpEPGvDFDxCrUCBp6hD' >> /tmp/fix.b64
+          echo '3z5ErVaEKf/uV0b5mdqlQT7liUrcJCCvE/4RKHkMLeWIqGPX9nnjko08jvVPQOrIdysDCmkZbJBWDgcwzEIAaVlB118Orfnl0J7U' >> /tmp/fix.b64
+          echo 'rbnIcPah+cwyQ3GwbL20nrXgby4yuSXxXR6krbN5TJI21HUnrlfcXz2CVkc2zDEandLNR1lWaECfxqxr/babklRlz7mWOubK8JSi' >> /tmp/fix.b64
+          echo 'ukv7o4ZNbZNyTTvZkj3YlzAatTbTYbFUrSabEVO04ea+SZ0BZK0R6UVzG1UfV0vqWDhnPJQwA3/IXEecU9evldZltiQNmxUPiu2b' >> /tmp/fix.b64
+          echo 'Phb+t1AdgwRL5pt/4fcHP8IWP+5v6FOdcAZKaSNwvHOCi0486APE5shs0IrAGgCq0kYKehL4whPGQnVIZGeU33JTeFUYIbs1jyMM' >> /tmp/fix.b64
+          echo '4DiRsuno3FW0qrBd3vZuoLIZOBoKa6nEOtYpoSV9P/CNM3jTB/k3zoJN+pfGtPAKCP5OiLf6Z6v66Okh+6jO3uKJoE9/4oNmRqJP' >> /tmp/fix.b64
+          echo 'fwqhj5zlhNpL+zho7k5xa4ii8upN3eW90oaHdUx/d9V9fvkgfDPhmAApn0FJPkyEhM2N4Swcbm3QE262zu8//cVjstbJl73mhd5A' >> /tmp/fix.b64
+          echo 'rcoM+QzFqriMTdmkNlDd+jjVal7d6c2pasa+K7dgY3RIq9Ow71o7RfWRUDtXffuV9IXrzWDf5rwXMSPjwtf0nfPbu3u399x9x9nb' >> /tmp/fix.b64
+          echo 'uzfcDbI30vHV8+L89P3zwhC+er67271LttX/g4MtBc1bUcjkrRG5RQV+Ium7L7DpG9/qpiLelHqzEdCBdM9RFN8wB7vVsJmQCXNo' >> /tmp/fix.b64
+          echo 'wlxBUS792NPeAImekkB+GiUslJYu9bK7UpW+Kn8rBfV60qTyqn1mD35XUxdzAkWNZPrIt9+SwmDqrsLMbBA0zGPoapSo5Vmwhp6H' >> /tmp/fix.b64
+          echo 'sjgJHEkn3EUAlCZaVwqT/wMswkDqnkAAAA==' >> /tmp/fix.b64
+          base64 -d /tmp/fix.b64 | gunzip > /tmp/fix.patch
+          git apply /tmp/fix.patch
+          printf '%s\n' \
+            '36d9da6be6e24129a6f0142faceefac4ff4830657cd201ad029f364eaafaaebd  package.json' \
+            '6ffef161d92bf0e4a189cfe3a460727d29ff7a580f92142d8c431786185684d4  main.flow.test.js' | sha256sum -c
+          git config user.name "ZockerFloh7"
+          git config user.email "florian.hoeflmeir@web.de"
+          git add package.json main.flow.test.js
+          git commit -m "Add tests for PC search flow and device data point creation"
+          git push origin main
